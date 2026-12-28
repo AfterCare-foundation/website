@@ -374,7 +374,8 @@
         margin-bottom: 36px;
       }
 
-      /* ---- the half in your hand: same colours and words as the printed card ---- */
+      /* ---- the half in your hand: same colours and words as the printed card,
+         with a straight edge, because it tears cleanly along the perforation ---- */
       .half {
         position: relative;
         width: 132px;
@@ -383,12 +384,6 @@
         background: #a78bfa;
         color: #17102b;
         text-align: left;
-        /* Torn along the left edge. */
-        clip-path: polygon(
-          3px 0, 100% 0, 100% 100%, 2px 100%, 5px 95%, 1px 90%, 4px 84%, 0 78%,
-          5px 72%, 2px 66%, 4px 60%, 1px 54%, 5px 48%, 0 42%, 4px 36%, 2px 30%,
-          5px 24%, 1px 18%, 4px 12%, 0 6%
-        );
       }
       .half img {
         position: absolute;
