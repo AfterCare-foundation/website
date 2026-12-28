@@ -375,27 +375,30 @@
       }
 
       /* ---- the half in your hand: same colours and words as the printed card,
-         with a straight edge, because it tears cleanly along the perforation ---- */
+         with the perforation along the side it was torn off ---- */
       .half {
         position: relative;
         width: 132px;
         height: 180px;
         margin: 0 0 34px;
-        background: #a78bfa;
         color: #17102b;
         text-align: left;
+      }
+      .half-shape {
+        position: absolute;
+        inset: 0;
       }
       .half img {
         position: absolute;
         top: 22px;
-        left: 5px;
+        left: 10px;
         height: 96px;
         width: auto;
       }
       .half p {
         position: absolute;
-        left: 14px;
-        right: 8px;
+        left: 12px;
+        right: 6px;
         bottom: 12px;
         margin: 0;
         font-size: 8px;
@@ -712,6 +715,7 @@
           </div>
         </div>
         <div class="half reveal" style="--d: 1" lang="en" aria-hidden="true">
+          <svg class="half-shape" viewBox="0 0 132 180" width="132" height="180"><path fill="#a78bfa" d="M0 0H132V180H0V177.5a3.5 3.5 0 0 0 0-7V165.5a3.5 3.5 0 0 0 0-7V153.5a3.5 3.5 0 0 0 0-7V141.5a3.5 3.5 0 0 0 0-7V129.5a3.5 3.5 0 0 0 0-7V117.5a3.5 3.5 0 0 0 0-7V105.5a3.5 3.5 0 0 0 0-7V93.5a3.5 3.5 0 0 0 0-7V81.5a3.5 3.5 0 0 0 0-7V69.5a3.5 3.5 0 0 0 0-7V57.5a3.5 3.5 0 0 0 0-7V45.5a3.5 3.5 0 0 0 0-7V33.5a3.5 3.5 0 0 0 0-7V21.5a3.5 3.5 0 0 0 0-7V9.5a3.5 3.5 0 0 0 0-7Z" /></svg>
           <img src="../visual-assets/card-half-heart.svg" alt="" width="46" height="96" />
           <p><b>AfterCare</b>Anonymous STI notification</p>
         </div>
