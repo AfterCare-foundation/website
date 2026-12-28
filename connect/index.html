@@ -374,40 +374,14 @@
         margin-bottom: 36px;
       }
 
-      /* ---- the half in your hand: same colours and words as the printed card,
-         with the perforation along the side it was torn off ---- */
+      /* ---- the half in your hand: the lilac half as printed (cards repo, generate_cards.py; 10 units
+         per mm), with the perforation drawn stronger along the side it was torn off ---- */
       .half {
-        position: relative;
-        width: 132px;
-        height: 180px;
+        width: 160px;
+        height: auto;
         margin: 0 0 34px;
-        color: #17102b;
-        text-align: left;
-      }
-      .half-shape {
-        position: absolute;
-        inset: 0;
-      }
-      .half img {
-        position: absolute;
-        top: 22px;
-        left: 10px;
-        height: 96px;
-        width: auto;
-      }
-      .half p {
-        position: absolute;
-        left: 12px;
-        right: 6px;
-        bottom: 12px;
-        margin: 0;
-        font-size: 8px;
-        line-height: 1.35;
-      }
-      .half b {
-        display: block;
-        font-size: 13px;
-        font-weight: 600;
+        fill: #17102b;
+        font-family: inherit;
       }
 
       .stores {
@@ -714,11 +688,12 @@
             <span class="app-subtitle">Anonymous STI notification app</span>
           </div>
         </div>
-        <div class="half reveal" style="--d: 1" lang="en" aria-hidden="true">
-          <svg class="half-shape" viewBox="0 0 132 180" width="132" height="180"><path fill="#a78bfa" d="M0 0H132V180H0V177.5a3.5 3.5 0 0 0 0-7V165.5a3.5 3.5 0 0 0 0-7V153.5a3.5 3.5 0 0 0 0-7V141.5a3.5 3.5 0 0 0 0-7V129.5a3.5 3.5 0 0 0 0-7V117.5a3.5 3.5 0 0 0 0-7V105.5a3.5 3.5 0 0 0 0-7V93.5a3.5 3.5 0 0 0 0-7V81.5a3.5 3.5 0 0 0 0-7V69.5a3.5 3.5 0 0 0 0-7V57.5a3.5 3.5 0 0 0 0-7V45.5a3.5 3.5 0 0 0 0-7V33.5a3.5 3.5 0 0 0 0-7V21.5a3.5 3.5 0 0 0 0-7V9.5a3.5 3.5 0 0 0 0-7Z" /></svg>
-          <img src="../visual-assets/card-half-heart.svg" alt="" width="46" height="96" />
-          <p><b>AfterCare</b>Anonymous STI notification</p>
-        </div>
+        <svg class="half reveal" style="--d: 1" viewBox="0 0 455 600" width="160" height="211" aria-hidden="true">
+          <path fill="#a78bfa" d="M0 0H455V600H0V591a11 11 0 0 0 0-22V551a11 11 0 0 0 0-22V511a11 11 0 0 0 0-22V471a11 11 0 0 0 0-22V431a11 11 0 0 0 0-22V391a11 11 0 0 0 0-22V351a11 11 0 0 0 0-22V311a11 11 0 0 0 0-22V271a11 11 0 0 0 0-22V231a11 11 0 0 0 0-22V191a11 11 0 0 0 0-22V151a11 11 0 0 0 0-22V111a11 11 0 0 0 0-22V71a11 11 0 0 0 0-22V31a11 11 0 0 0 0-22Z" />
+          <image href="../visual-assets/card-half-heart.svg" x="22" y="48" width="213" height="442" />
+          <text x="413" y="520.6" font-size="36" font-weight="600" text-anchor="end">AfterCare</text>
+          <text x="413" y="554.8" font-size="23" text-anchor="end" lang="de">Anonyme STI-Benachrichtigung</text>
+        </svg>
         <h1 class="reveal" style="--d: 2"><span class="t" lang="en">Keep your card.</span><span class="t" lang="de">Heb deine Karte auf.</span></h1>
         <p class="dek if-soon reveal" style="--d: 3">
           <span class="t" lang="en">The AfterCare app isn’t out yet. Put the card somewhere safe and scan it once you have the app.</span><span class="t" lang="de">Die AfterCare-App gibt es noch nicht. Leg die Karte an einen sicheren Ort und scanne sie, sobald du die App hast.</span>
