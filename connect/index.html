@@ -374,14 +374,15 @@
         margin-bottom: 36px;
       }
 
-      /* ---- the half in your hand: the lilac half as printed (cards repo, generate_cards.py; 10 units
-         per mm), with the perforation drawn stronger along the side it was torn off ---- */
+      /* ---- the half in your hand, as printed (cards repo, generate_cards.py; 10 units per mm): the
+         left half carries the English line, the right one the German. The perforation is drawn stronger,
+         and the black half has a thin outline so it shows on the dark page. ---- */
       .half {
         width: 160px;
         height: auto;
         margin: 0 0 34px;
-        fill: #17102b;
         font-family: inherit;
+        overflow: visible;
       }
 
       .stores {
@@ -688,9 +689,15 @@
             <span class="app-subtitle">Anonymous STI notification app</span>
           </div>
         </div>
-        <svg class="half reveal" style="--d: 1" viewBox="0 0 455 600" width="160" height="211" aria-hidden="true">
+        <svg class="half t reveal" lang="en" fill="#f4f4f6" style="--d: 1" viewBox="0 0 455 600" width="160" height="211" aria-hidden="true">
+          <path fill="#0a0a10" stroke="#f4f4f6" stroke-opacity="0.45" stroke-width="3" d="M0 0H455V9a11 11 0 0 0 0 22V49a11 11 0 0 0 0 22V89a11 11 0 0 0 0 22V129a11 11 0 0 0 0 22V169a11 11 0 0 0 0 22V209a11 11 0 0 0 0 22V249a11 11 0 0 0 0 22V289a11 11 0 0 0 0 22V329a11 11 0 0 0 0 22V369a11 11 0 0 0 0 22V409a11 11 0 0 0 0 22V449a11 11 0 0 0 0 22V489a11 11 0 0 0 0 22V529a11 11 0 0 0 0 22V569a11 11 0 0 0 0 22V600H0Z" />
+          <image href="../visual-assets/card-half-devil.svg" x="205" y="48" width="227.5" height="442" />
+          <text x="42" y="520.6" font-size="36" font-weight="600">AfterCare</text>
+          <text x="42" y="554.8" font-size="23">Anonymous STI notification</text>
+        </svg>
+        <svg class="half t reveal" lang="de" fill="#17102b" style="--d: 1" viewBox="0 0 455 600" width="160" height="211" aria-hidden="true">
           <path fill="#a78bfa" d="M0 0H455V600H0V591a11 11 0 0 0 0-22V551a11 11 0 0 0 0-22V511a11 11 0 0 0 0-22V471a11 11 0 0 0 0-22V431a11 11 0 0 0 0-22V391a11 11 0 0 0 0-22V351a11 11 0 0 0 0-22V311a11 11 0 0 0 0-22V271a11 11 0 0 0 0-22V231a11 11 0 0 0 0-22V191a11 11 0 0 0 0-22V151a11 11 0 0 0 0-22V111a11 11 0 0 0 0-22V71a11 11 0 0 0 0-22V31a11 11 0 0 0 0-22Z" />
-          <image href="../visual-assets/card-half-heart.svg" x="22" y="48" width="213" height="442" />
+          <image href="../visual-assets/card-half-angel.svg" x="22" y="48" width="213" height="442" />
           <text x="413" y="520.6" font-size="36" font-weight="600" text-anchor="end">AfterCare</text>
           <text x="413" y="554.8" font-size="23" text-anchor="end" lang="de">Anonyme STI-Benachrichtigung</text>
         </svg>
