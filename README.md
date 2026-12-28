@@ -15,7 +15,7 @@ This repository is the site: the pages, styles, scripts, and images. The product
 | `/privacy/` | Privacy policy |
 | `/funding/` | How the project is funded |
 | `/partners/` | Corporate-style page for clinicians, researchers and funders: ECDC charts, approach, sources |
-| `/connect/` | The link in a card's QR code. Opens the app where it is installed (`.well-known/apple-app-site-association`), otherwise redirects to `/` |
+| `/connect/` | Redirects to `/` |
 
 ## Stack
 
