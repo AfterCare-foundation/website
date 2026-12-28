@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.eu.after-care.app"],
+        "components": [
+          { "/": "/connect", "comment": "The link in a card's QR code" },
+          { "/": "/connect/" }
+        ]
+      }
+    ]
+  }
+}
