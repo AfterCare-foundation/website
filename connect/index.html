@@ -2,9 +2,9 @@
 <!-- Where a card's QR code leads without the app. With the app installed, the phone opens the app
      instead (.well-known/apple-app-site-association).
 
-     WHEN THE APP IS OUT: change data-app="soon" to data-app="out" in the next line, and fill in the
-     two store addresses (search for "store-ios" and "store-android"). A store without an address
-     stays hidden, so one can go live before the other.
+     WHEN THE APP IS OUT: change data-app="soon" to data-app="out" in the next line, and give the two
+     links "store-ios" and "store-android" an href with the store address. A link without an href says
+     "Coming soon" and cannot be tapped, so one store can go live before the other.
 
      It does not send people straight to a store: the code cannot travel through the store, so they
      first have to know that they still need the card. -->
@@ -359,7 +359,8 @@
       /* ---- before and after the app is out: data-app on <html> ---- */
       :root[data-app="soon"] .if-out,
       :root[data-app="out"] .if-soon,
-      .store[href=""] {
+      .store[href] .store-soon,
+      .store:not([href]) .store-get {
         display: none !important;
       }
 
@@ -387,19 +388,50 @@
 
       .stores {
         display: flex;
+        width: 100%;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 12px;
+        gap: 10px;
         margin-top: 28px;
       }
       .store {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        flex: 0 0 auto;
+        min-width: 156px;
+        padding: 10px 16px 11px;
+        border-radius: 14px;
+        font-size: 1.125rem;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        text-align: left;
+        white-space: nowrap;
+      }
+      .store small {
+        font-size: 0.75rem;
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+      /* Not out yet: looks like a sign, not like something to press. */
+      .store:not([href]),
+      .store:not([href]):hover {
+        border-color: rgba(var(--fg-rgb), 0.22);
+        background: rgba(var(--fg-rgb), 0.06);
+        cursor: default;
+        scale: none;
+      }
+      .store:not([href]) small {
+        color: var(--teal);
+      }
+      .store[href],
+      .store[href]:hover,
+      .store[href]:focus-visible {
         background: var(--white);
         border-color: var(--white);
         color: var(--bg);
       }
-      .store:hover,
-      .store:focus-visible {
-        background: var(--white);
+      .store[href]:hover {
         opacity: 0.88;
       }
       .note {
@@ -703,14 +735,22 @@
         </svg>
         <h1 class="reveal" style="--d: 2"><span class="t" lang="en">Keep your card.</span><span class="t" lang="de">Heb deine Karte auf.</span></h1>
         <p class="dek if-soon reveal" style="--d: 3">
-          <span class="t" lang="en">The AfterCare app isn’t out yet. Put the card somewhere safe and scan it once you have the app.</span><span class="t" lang="de">Die AfterCare-App gibt es noch nicht. Leg die Karte an einen sicheren Ort und scanne sie, sobald du die App hast.</span>
+          <span class="t" lang="en">The AfterCare app is coming soon. Scan the card with it, and after that you can throw it away.</span><span class="t" lang="de">Die AfterCare-App kommt bald. Scanne die Karte damit, danach kannst du sie wegwerfen.</span>
         </p>
         <p class="dek if-out reveal" style="--d: 3">
           <span class="t" lang="en">Get the app and scan the card with it. After that, you can throw the card away.</span><span class="t" lang="de">Hol dir die App und scanne die Karte damit. Danach kannst du sie wegwerfen.</span>
         </p>
-        <div class="stores if-out reveal" style="--d: 4">
-          <a id="store-ios" class="btn store" href="">App Store</a>
-          <a id="store-android" class="btn store" href="">Google Play</a>
+        <div class="stores reveal" style="--d: 4">
+          <a id="store-ios" class="btn store">
+            <small class="store-soon"><span class="t" lang="en">Coming soon to the</span><span class="t" lang="de">Bald im</span></small>
+            <small class="store-get"><span class="t" lang="en">Get it in the</span><span class="t" lang="de">Laden im</span></small>
+            <span>App Store</span>
+          </a>
+          <a id="store-android" class="btn store">
+            <small class="store-soon"><span class="t" lang="en">Coming soon to</span><span class="t" lang="de">Bald bei</span></small>
+            <small class="store-get"><span class="t" lang="en">Get it on</span><span class="t" lang="de">Jetzt bei</span></small>
+            <span>Google Play</span>
+          </a>
         </div>
         <p class="note reveal" style="--d: 4">
           <span class="t" lang="en">Got a link instead of a card? Keep the message and open the link again once you have the app.</span><span class="t" lang="de">Du hast einen Link statt einer Karte? Behalte die Nachricht und öffne den Link noch einmal, sobald du die App hast.</span>
