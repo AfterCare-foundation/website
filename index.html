@@ -3695,6 +3695,20 @@
         transition: background 0.18s, color 0.18s;
         letter-spacing: 0.01em;
       }
+      /* Shown under the switch while a use case that isn't ready is picked. */
+      .uc-note {
+        max-width: 30em;
+        /* Pulls up into the switch's own 48px gap. */
+        margin: -30px auto 40px;
+        text-align: center;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: rgba(var(--fg-rgb), calc(0.72 + var(--text-boost, 0)));
+      }
+      .uc-note strong {
+        font-weight: 600;
+        color: var(--teal);
+      }
       .uc-btn:hover {
         color: rgba(244, 244, 246, 0.85);
       }
@@ -5448,8 +5462,7 @@
                     </svg>
                   </span>
                   <span class="why-notif-text"
-                    ><b>AfterCare</b>New exposure alert —<br />tap to check
-                    in.</span
+                    ><b>AfterCare</b>You have a new<br />message.</span
                   >
                 </div>
               </div>
@@ -5676,6 +5689,9 @@
           <button class="uc-btn" data-uc="sauna">Sauna</button>
           <button class="uc-btn" data-uc="home">Home</button>
         </div>
+        <p class="uc-note" data-uc-note="sauna" role="status" hidden>
+          <strong>Coming soon.</strong> Sauna wristbands are still in development.
+        </p>
 
         <ol class="steps">
           <!-- Generate step — only visible in Home mode -->
@@ -5990,8 +6006,8 @@
                         <span class="mp-notif-app">AfterCare</span>
                         <span class="mp-notif-time">now</span>
                       </span>
-                      <span class="mp-label">Possible exposure</span>
-                      <span class="mp-sub">No names. Just the alert.</span>
+                      <span class="mp-label">You have a new message</span>
+                      <span class="mp-sub">Open the app to read it.</span>
                     </span>
                   </div>
                 </div>
@@ -6034,7 +6050,7 @@
               </svg>
             </span>
             <span class="trust-title">Privacy first</span>
-            <span class="trust-desc">No traceable data</span>
+            <span class="trust-desc">No names stored</span>
           </li>
           <li>
             <span class="trust-icon-badge">
@@ -7783,6 +7799,10 @@
             variants.forEach(function (el) {
               el.style.display = el === match ? "" : "none";
             });
+          });
+
+          document.querySelectorAll("[data-uc-note]").forEach(function (el) {
+            el.hidden = el.dataset.ucNote !== uc;
           });
 
           var n = 1;
