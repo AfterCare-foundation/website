@@ -7,10 +7,12 @@
     <meta name="color-scheme" content="dark" />
     <meta
       name="description"
-      content="AfterCare's privacy policy: no cookies, no analytics, no trackers, no ad tech, no user profiling — ever. Built and hosted in Europe."
+      content="AfterCare's privacy policy: what the app and website do with data, what stays on your phone, and how to delete it."
     />
     <title>Privacy Policy — AfterCare</title>
     <link rel="canonical" href="https://www.after-care.eu/privacy/" />
+    <link rel="alternate" hreflang="en" href="https://www.after-care.eu/privacy/" />
+    <link rel="alternate" hreflang="de" href="https://www.after-care.eu/privacy/de/" />
     <link
       rel="icon"
       href="../visual-assets/aftercare-logo.svg"
@@ -829,9 +831,6 @@
         margin-bottom: 14px;
         color: var(--purple-light);
       }
-      .site-note {
-        margin-top: 40px;
-      }
 
       /* ---- phones: one column means every card is full width, so the
          desktop tile proportions leave a lot of box around a little text.
@@ -898,12 +897,133 @@
           height: 40px;
           margin-bottom: 10px;
         }
-        .site-note {
-          margin-top: 28px;
-        }
         .lede {
           font-size: 0.975rem;
           text-align: left;
+        }
+      }
+
+      /* ---- the policy text itself: left-aligned, numbered, no reveal
+         animation (a tall block would wait too long to appear). ---- */
+      .policy {
+        max-width: 64ch;
+        margin-inline: auto;
+      }
+      .policy .status {
+        margin-bottom: 28px;
+        padding: 16px 20px;
+        border: 1px solid rgba(var(--fg-rgb), 0.16);
+        border-radius: 16px;
+        background: rgba(var(--fg-rgb), 0.04);
+      }
+      .policy .status p {
+        margin: 0;
+      }
+      .policy nav ol {
+        margin: 0;
+        padding-left: 1.6em;
+        font-size: 0.95rem;
+      }
+      .policy nav a {
+        display: inline-block;
+        padding: 5px 0;
+      }
+      .policy section {
+        margin-top: 52px;
+        scroll-margin-top: 24px;
+      }
+      .policy h3 {
+        margin: 0 0 14px;
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+      }
+      .policy p,
+      .policy section li,
+      .policy td {
+        font-size: 0.975rem;
+        line-height: 1.65;
+        color: rgba(var(--fg-rgb), calc(0.82 + var(--text-boost, 0)));
+      }
+      .policy p,
+      .policy ul {
+        margin: 0 0 1.1em;
+      }
+      .policy ul {
+        padding-left: 1.2em;
+      }
+      .policy section li {
+        margin-bottom: 0.45em;
+      }
+      .policy strong {
+        font-weight: 600;
+        color: var(--white);
+      }
+      .policy a {
+        overflow-wrap: anywhere;
+      }
+      .policy table {
+        width: 100%;
+        margin: 0 0 1.4em;
+        border-collapse: collapse;
+      }
+      .policy th {
+        padding: 0 14px 10px 0;
+        text-align: left;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--gray);
+      }
+      .policy td {
+        padding: 12px 14px 12px 0;
+        border-top: 1px solid rgba(var(--fg-rgb), 0.14);
+        vertical-align: top;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      /* Open facts, to be filled in before this page goes live. */
+      .todo {
+        padding: 1px 6px;
+        border-radius: 5px;
+        background: #fde68a;
+        color: #1c1917;
+      }
+      .stats-note {
+        margin: 14px 0 0;
+        text-align: center;
+        font-size: 0.8125rem;
+        color: var(--gray);
+      }
+      .langs {
+        margin: 24px 0 0;
+        font-size: 0.875rem;
+      }
+      @media (max-width: 599px) {
+        .policy thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        .policy tr {
+          display: block;
+          padding: 14px 0;
+          border-top: 1px solid rgba(var(--fg-rgb), 0.14);
+        }
+        .policy td {
+          display: block;
+          padding: 0 0 6px;
+          border: 0;
+        }
+        .policy td:first-child {
+          font-weight: 600;
+          color: var(--white);
+        }
+        .policy td:not(:first-child)::before {
+          content: attr(data-label) ": ";
+          color: var(--gray);
         }
       }
     </style>
@@ -1065,10 +1185,9 @@
         <div class="eyebrow reveal" style="--d: 2">Privacy policy</div>
         <h1 class="reveal" style="--d: 3">We don't track you.</h1>
         <p class="dek reveal" style="--d: 4">
-          No cookies, no analytics, no ad tech — not because a law made us, but
-          because it's incompatible with what this app is for. Here's the long
-          version, in plain language.
+          No cookies, no ad tech, no profile of you. Here is what the website and the app do with data, in plain language.
         </p>
+        <p class="langs reveal" style="--d: 5"><a href="de/" lang="de" hreflang="de">Auf Deutsch lesen</a></p>
       </header>
 
       <div class="stats">
@@ -1076,6 +1195,7 @@
         <div class="card teal stat scroll-reveal" style="--sd: 1"><b>0</b><span>Analytics</span></div>
         <div class="card deep stat scroll-reveal" style="--sd: 2"><b>0</b><span>Third-party scripts</span></div>
       </div>
+      <p class="stats-note">On this website</p>
       <div class="divider scroll-reveal" aria-hidden="true"></div>
 
       <div class="kicker scroll-reveal">The promise</div>
@@ -1083,13 +1203,13 @@
       <ul class="grid two promises">
           <li class="card scroll-reveal" style="--sd: 0">
             <span class="badge"><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5" /></svg></span>
-            <h3>No cookies</h3>
-            <p>Not analytics cookies, not even “necessary” ones.</p>
+            <h3>Locked on your phone</h3>
+            <p>The infection in an alert is locked on your phone. Only the other person's phone can open it, not our server.</p>
           </li>
           <li class="card teal scroll-reveal" style="--sd: 1">
             <span class="badge"><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5" /></svg></span>
-            <h3>No third parties</h3>
-            <p>No analytics, no Google Fonts, no Google Analytics or Tag Manager, no Meta Pixel, no third-party scripts of any kind.</p>
+            <h3>No trackers</h3>
+            <p>No Google Analytics, no Meta Pixel and no third-party scripts, on the website or in the app.</p>
           </li>
           <li class="card deep scroll-reveal" style="--sd: 0">
             <span class="badge"><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5" /></svg></span>
@@ -1099,7 +1219,7 @@
           <li class="card mix scroll-reveal" style="--sd: 1">
             <span class="badge"><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5" /></svg></span>
             <h3>No accounts</h3>
-            <p>No names, no emails required to use the card system itself.</p>
+            <p>The app never asks for your name, email address or phone number.</p>
           </li>
           <li class="card scroll-reveal" style="--sd: 0">
             <span class="badge"><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5" /></svg></span>
@@ -1108,12 +1228,123 @@
           </li>
       </ul>
 
+      <div class="kicker scroll-reveal">The details</div>
+      <h2 class="section-title scroll-reveal">The full policy.</h2>
+      <div class="policy">
+        <div class="status"><p><strong>Before launch:</strong> the AfterCare app is not in the App Store yet. The parts about the app describe how it will work when it launches.</p></div>
+        <nav aria-label="Contents">
+          <ol>
+          <li><a href="#who">Who is responsible</a></li>
+          <li><a href="#phone">What the app keeps on your phone</a></li>
+          <li><a href="#server">What our server keeps</a></li>
+          <li><a href="#alerts">What an alert reveals</a></li>
+          <li><a href="#basis">Why we are allowed to do this</a></li>
+          <li><a href="#others">Who else receives data</a></li>
+          <li><a href="#delete">How to delete your data</a></li>
+          <li><a href="#rights">Your rights</a></li>
+          <li><a href="#website">This website</a></li>
+          <li><a href="#changes">Changes</a></li>
+          </ol>
+        </nav>
+      <section id="who">
+        <h3>1. Who is responsible</h3>
+        <p><mark class="todo">[Name and legal form of the organisation, street, postcode, city]</mark></p>
+        <p>Email: <a href="mailto:contact@after-care.eu">contact@after-care.eu</a></p>
+        <p>Data protection officer: <mark class="todo">[name or company, email]</mark></p>
+      </section>
+      <section id="phone">
+        <h3>2. What the app keeps on your phone</h3>
+        <p>Your sexual health information stays on your phone, in its protected storage. We cannot read it, and it is not copied to another phone through a backup.</p>
+        <ul>
+          <li>the codes and keys of cards you scanned</li>
+          <li>alerts you received</li>
+          <li>which infections you told contacts about, and when</li>
+          <li>the date and result of your latest test for each infection, if you enter it</li>
+          <li>the hours in which you sent alerts in the last 30 days, to limit misuse</li>
+          <li>settings such as language and app icon</li>
+        </ul>
+        <p>The camera only looks for a QR code. No photo or video is saved. Face ID, Touch ID and your passcode are checked by your phone. We never receive them.</p>
+      </section>
+      <section id="server">
+        <h3>3. What our server keeps</h3>
+        <p>The server passes locked messages between phones. It never receives your name, email address, phone number, location or test results.</p>
+        <table>
+          <thead><tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Data">A random number for your phone, stored only in scrambled form (hashed)</td><td data-label="Why">To know which phone a message is for</td><td data-label="How long">180 days after you last used the app</td></tr>
+            <tr><td data-label="Data">Your phone's push address, phone type, language, and the dates of first and last use</td><td data-label="Why">To tell your phone that a message is waiting</td><td data-label="How long">180 days after you last used the app</td></tr>
+            <tr><td data-label="Data">Two locked contact boxes for each card</td><td data-label="Why">So that two phones can find each other</td><td data-label="How long">Until both phones have confirmed, 180 days at most</td></tr>
+            <tr><td data-label="Data">A hash of used cards</td><td data-label="Why">So that nobody else can join a card</td><td data-label="How long">180 days</td></tr>
+            <tr><td data-label="Data">Your inbox for each card, stored as a hash</td><td data-label="Why">To receive alerts</td><td data-label="How long">180 days after the scan</td></tr>
+            <tr><td data-label="Data">Locked alerts and the date they arrived</td><td data-label="Why">To deliver them</td><td data-label="How long">Until your app collects them, 30 days at most</td></tr>
+            <tr><td data-label="Data">A random number for each alert</td><td data-label="Why">So that no alert is sent twice</td><td data-label="How long">30 days</td></tr>
+          </tbody>
+        </table>
+        <p>We also count daily totals, for example how many alerts were sent. For this, your app tells the server when you open it for the first time in a day or a month. The totals contain no device number and nothing about you.</p>
+        <p>This data carries no name, but it still belongs to one phone. In legal terms it is pseudonymous, not anonymous, and we protect it as health data.</p>
+      </section>
+      <section id="alerts">
+        <h3>4. What an alert reveals</h3>
+        <p>An alert shows the infection and the day it was sent. The lock screen only says that you have a new message.</p>
+        <p><strong>An alert never says who sent it, but the other person may guess.</strong> If they connected with only one person, or only a few, they may work out that it was you. Think about this before you send, above all if you are afraid of how someone might react.</p>
+        <p>We do not check whether someone really had a positive test. An alert is a reason to get tested. It is not a diagnosis, and no alert does not mean that you are healthy.</p>
+      </section>
+      <section id="basis">
+        <h3>5. Why we are allowed to do this</h3>
+        <ul>
+          <li><strong>The app:</strong> your explicit consent (GDPR Art. 6(1)(a) and Art. 9(2)(a)). The app asks you before your first scan. You can withdraw your consent at any time with “Delete my data” in Settings. What happened before stays lawful.</li>
+          <li><strong>Running the website and protecting our servers:</strong> our legitimate interest in a safe service (Art. 6(1)(f)).</li>
+          <li><strong>Answering your emails:</strong> our legitimate interest in replying to you (Art. 6(1)(f)), or your consent if you tell us about your health.</li>
+        </ul>
+        <p>Using the app is voluntary. Without the data above it cannot connect you with anyone or deliver alerts.</p>
+        <p>The app is for people aged <mark class="todo">[18, to be confirmed]</mark> and over.</p>
+        <p>Your phone works out which contacts to notify and whether a test covers an alert. We make no automated decisions with legal effect about you.</p>
+      </section>
+      <section id="others">
+        <h3>6. Who else receives data</h3>
+        <ul>
+          <li><strong>Scalingo SAS</strong>, Strasbourg, France, hosts our website, server and database. The data is stored in France.</li>
+          <li><strong>Apple</strong> delivers the push message. It receives your phone's push address and the general text “You have a new message”, never the infection. Apple may process this outside the EU. <mark class="todo">[Apple company, and legal basis for the transfer, to be confirmed]</mark></li>
+          <li><strong>The person you connected with.</strong> Their phone stores the random numbers it needs to send you an alert.</li>
+          <li><mark class="todo">[Email provider for contact@after-care.eu]</mark></li>
+        </ul>
+        <p>We do not sell data and do not give it to advertisers. The app links to other websites, such as the European Test Finder. Their own privacy policies apply there.</p>
+      </section>
+      <section id="delete">
+        <h3>7. How to delete your data</h3>
+        <p>In the app, open Settings and choose <strong>Delete my data</strong>. This removes your data from our server first, and then from your phone.</p>
+        <ul>
+          <li><strong>Do this before you delete the app.</strong> If you only delete the app, the data on the server expires after the times above.</li>
+          <li>The hours of your recent alerts stay on your phone for up to 30 days, so the sending limit still works.</li>
+          <li>Alerts you already sent stay on the other person's phone.</li>
+          <li>Copies in database backups are overwritten after <mark class="todo">[4 weeks, depends on the hosting plan]</mark>.</li>
+        </ul>
+      </section>
+      <section id="rights">
+        <h3>8. Your rights</h3>
+        <p>You can ask us for a copy of your data, and ask us to correct it, delete it, limit its use or hand it over to you. You can object to anything we do on the basis of our legitimate interest.</p>
+        <p>Write to <a href="mailto:contact@after-care.eu">contact@after-care.eu</a>. Because the app has no accounts, we usually cannot tell which data on the server is yours. Please do not send us health information to prove it. The app itself shows you your alerts and tests, and lets you delete everything.</p>
+        <p>You can also complain to a data protection authority, for example in Berlin: Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin, <a href="https://www.datenschutz-berlin.de/beschwerde">datenschutz-berlin.de/beschwerde</a>.</p>
+      </section>
+      <section id="website">
+        <h3>9. This website</h3>
+        <p>This website sets no cookies and uses no analytics. If you change the text size, contrast or motion, your browser remembers that choice. It is not sent to us.</p>
+        <p>Every web server sees the IP address of the device that asks for a page. We do not store it. <mark class="todo">[To be confirmed: Scalingo's router logs are switched off for the website and the app server]</mark></p>
+        <p>If you scan a card without the app, a page on this website opens. The secret part of the card's code stays in your browser and is not sent to our server.</p>
+      </section>
+      <section id="changes">
+        <h3>10. Changes</h3>
+        <p>If we change how we use your data, we update this page. If the change needs your consent, the app asks you again.</p>
+        <p>Last updated: <mark class="todo">[date of publication]</mark></p>
+      </section>
+      </div>
+
       <div class="kicker scroll-reveal">The reason</div>
       <h2 class="section-title scroll-reveal">Why this isn't optional.</h2>
       <div class="prose scroll-reveal">
         <p class="lead">
           AfterCare exists to make one hard conversation easier: telling
-          someone, anonymously, that they may have been exposed to an STI.
+          someone, without your name, that they may have been exposed to an STI.
         </p>
         <p>
           That only works if people trust it — and <strong>trust collapses the
@@ -1136,36 +1367,6 @@
           <a class="link-pill" href="../funding/">how we actually fund this</a>
           instead.
         </p>
-      </div>
-
-      <div class="kicker scroll-reveal">The limits</div>
-      <h2 class="section-title scroll-reveal">What we can't make disappear.</h2>
-      <p class="lede scroll-reveal">
-        We want to be precise here rather than make a claim that sounds good but
-        isn't quite true.
-      </p>
-      <div class="grid two site-note">
-        <div class="card teal scroll-reveal" style="--sd: 0">
-          <h3>What a server sees</h3>
-          <p>
-            Like any website, this one runs on a server, and a server
-            necessarily sees the IP address of whoever requests a page — that's
-            just how the web works, not something AfterCare adds on top.
-          </p>
-          <p>
-            Our hosting provider may keep standard, short-lived technical access
-            logs for operating and securing the service (the same baseline
-            every legitimate host keeps).
-          </p>
-        </div>
-        <div class="card deep scroll-reveal" style="--sd: 1">
-          <h3>What we don't do with it</h3>
-          <p>
-            Analyze it, build profiles from it, combine it with anything else
-            about you, or hand it to advertisers.
-          </p>
-          <p>It's infrastructure, not analytics.</p>
-        </div>
       </div>
 
       <div class="kicker scroll-reveal">The proof</div>

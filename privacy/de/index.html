@@ -1,0 +1,1451 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a10" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Datenschutzerklärung von AfterCare: was App und Website mit Daten machen, was auf deinem Handy bleibt und wie du alles löschst."
+    />
+    <title>Datenschutzerklärung – AfterCare</title>
+    <link rel="canonical" href="https://www.after-care.eu/privacy/de/" />
+    <link rel="alternate" hreflang="en" href="https://www.after-care.eu/privacy/" />
+    <link rel="alternate" hreflang="de" href="https://www.after-care.eu/privacy/de/" />
+    <link
+      rel="icon"
+      href="../../visual-assets/aftercare-logo.svg"
+      type="image/svg+xml"
+    />
+    <link rel="alternate icon" href="../../visual-assets/favicon-32.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../../visual-assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/a11y-panel.css" />
+    <script src="../../assets/viewport-inset.js" defer></script>
+    <link
+      rel="preload"
+      href="../../assets/fonts/poppins-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../assets/fonts/poppins-semibold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      /* Self-hosted Poppins — see the longer note in the root index.html.
+         Never a font CDN; only 400 and 600 ship. */
+      @font-face {
+        font-family: "Poppins";
+        src: url("../../assets/fonts/poppins-regular.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Poppins";
+        src: url("../../assets/fonts/poppins-semibold.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      :root {
+        --bg: #0a0a10;
+        --bg2: #0f0f17;
+        --purple: #1d4ed8;
+        --purple-light: #60a5fa;
+        --teal: #2dd4bf;
+        --white: #f4f4f6;
+        --gray: #9ca3af;
+        --fg-rgb: 244, 244, 246;
+        --control-border-alpha: 0.4;
+        /* Same motion curves as the home page: calm decelerates with no
+           overshoot (colour, fades); soft settles slightly (anything
+           that lifts or scales). */
+        --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-soft: cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+      :root[data-theme="light"] {
+        --bg: #f5f6fa;
+        --bg2: #ffffff;
+        --purple-light: #2563eb;
+        --teal: #0f766e;
+        --white: #14141c;
+        --gray: #4b5563;
+        --fg-rgb: 20, 20, 28;
+        --control-border-alpha: 0.5;
+      }
+      :root[data-text-size="lg"] {
+        font-size: 112.5%;
+      }
+      :root[data-text-size="xl"] {
+        font-size: 125%;
+      }
+      :root[data-contrast="high"] {
+        --gray: var(--white);
+        --control-border-alpha: 0.7;
+        /* Added to the alpha of every dimmed text colour, so they all reach
+           full ink strength; 0 (the default) leaves normal mode untouched. */
+        --text-boost: 1;
+      }
+      /* --teal is also used as text; the light-theme value is only 5.1:1. */
+      :root[data-contrast="high"][data-theme="light"] {
+        --teal: #0a5750;
+      }
+      :root[data-contrast="high"] :focus-visible {
+        outline-width: 3px;
+        outline-offset: 4px;
+      }
+
+      :root[data-motion="reduced"] {
+        scroll-behavior: auto;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+      body {
+        position: relative;
+        background: var(--bg);
+        color: var(--white);
+        font-family: "Poppins", -apple-system, "Segoe UI", Helvetica, Arial,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        -webkit-tap-highlight-color: transparent;
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow-x: hidden;
+        overflow-x: clip;
+        /* Set by assets/viewport-inset.js; 0 outside the Chrome on iOS state
+           where the page renders behind the browser's own toolbars. */
+        padding-top: var(--chrome-top-inset, 0px);
+      }
+      a {
+        color: var(--teal);
+        -webkit-tap-highlight-color: transparent;
+      }
+      :focus-visible {
+        outline: 2px solid var(--purple-light);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      /* ---- scroll progress + ambient glow (same as the home page) ---- */
+      #progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--purple-light), var(--teal));
+        z-index: 100;
+        transition: width 0.1s linear;
+      }
+      .glow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 680px;
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          rgba(29, 78, 216, 0.3),
+          transparent 60%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+      :root[data-theme="light"] .glow {
+        opacity: 0.5;
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 2;
+        flex: 1 0 auto;
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 44px 24px 16px;
+      }
+
+      /* ---- back link: the chevron leans toward where you're going ---- */
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 0;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--gray);
+        text-decoration: none;
+        transition: color 0.3s var(--ease-calm);
+      }
+      .back:hover,
+      .back:focus-visible {
+        color: var(--white);
+      }
+      .back svg {
+        flex-shrink: 0;
+        transition: translate 0.4s var(--ease-soft);
+      }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        :root:not([data-motion="reduced"]) .back:hover svg {
+          translate: -3px 0;
+        }
+      }
+
+      /* ---- hero: the home page's lockup, then eyebrow, headline, dek ---- */
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: clamp(32px, 8vh, 80px) 0 0;
+      }
+      .logo-badge {
+        --logo: clamp(2.7rem, 2rem + 2.4vw, 3.4rem);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.14em;
+        margin-bottom: clamp(36px, 6vw, 52px);
+        font-size: var(--logo);
+        line-height: 1;
+        user-select: none;
+      }
+      .logo-badge img {
+        width: 1.3em;
+        height: 1.3em;
+        object-fit: contain;
+        pointer-events: none;
+        flex-shrink: 0;
+      }
+      .logo-badge-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 1.3em;
+      }
+      .logo-badge-name {
+        display: block;
+        width: fit-content;
+        font-size: 0.8em;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        background: linear-gradient(90deg, #7d47e0 0%, #2dd4bf 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 0.92;
+      }
+      .app-subtitle {
+        position: relative;
+        margin-top: 0.5em;
+        font-size: 0.185em;
+        line-height: 1.2;
+        color: rgba(var(--fg-rgb), calc(0.62 + var(--text-boost, 0)));
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .app-subtitle::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -0.32em;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          rgba(125, 71, 224, 0),
+          rgba(125, 71, 224, 0.5) 20%,
+          rgba(45, 212, 191, 0.5) 80%,
+          rgba(45, 212, 191, 0)
+        );
+      }
+      .eyebrow {
+        display: inline-block;
+        margin: 0 0 28px;
+        padding: 6px 14px;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--gray);
+        background: rgba(var(--fg-rgb), 0.03);
+        border: 1px solid rgba(var(--fg-rgb), 0.14);
+        border-radius: 999px;
+      }
+      h1 {
+        max-width: 18em;
+        margin: 0 0 26px;
+        font-size: clamp(1.9rem, 1.1rem + 3.4vw, 3.1rem);
+        font-weight: 600;
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .dek {
+        max-width: 34em;
+        margin: 0;
+        font-size: clamp(0.95rem, 0.85rem + 0.45vw, 1.075rem);
+        line-height: 1.7;
+        color: rgba(var(--fg-rgb), calc(0.62 + var(--text-boost, 0)));
+        text-wrap: balance;
+      }
+
+      /* Same hairline-with-bloom divider as the home hero. */
+      .divider {
+        position: relative;
+        width: min(300px, 86%);
+        height: 15px;
+        margin: clamp(40px, 6vw, 60px) auto 0;
+        pointer-events: none;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .divider::before {
+        top: 0;
+        width: 100%;
+        height: 15px;
+        background:
+          linear-gradient(
+              90deg,
+              rgba(var(--fg-rgb), 0),
+              rgba(var(--fg-rgb), 0.4) 50%,
+              rgba(var(--fg-rgb), 0)
+            )
+            center / 100% 1px no-repeat,
+          radial-gradient(
+              ellipse 50% 50% at center,
+              rgba(var(--fg-rgb), 0.09),
+              rgba(var(--fg-rgb), 0) 70%
+            )
+            center / 100% 100% no-repeat;
+      }
+      .divider::after {
+        top: 6px;
+        width: 72px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          rgba(var(--fg-rgb), 0),
+          rgba(var(--fg-rgb), 0.66) 42%,
+          rgba(var(--fg-rgb), 0.66) 58%,
+          rgba(var(--fg-rgb), 0)
+        );
+        filter: drop-shadow(0 0 3px rgba(var(--fg-rgb), 0.28));
+      }
+
+      /* ---- section headlines: the home page's "Highlights." register ---- */
+      .section-title {
+        margin: 112px 0 40px;
+        font-size: clamp(1.5rem, 0.9rem + 2.2vw, 2.5rem);
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: var(--white);
+        text-align: center;
+        text-wrap: balance;
+      }
+      @media (min-width: 1024px) {
+        .section-title {
+          margin-top: 144px;
+        }
+      }
+
+      /* ---- wayfinding: a small label above each headline names the section's
+         job (promise / reason / limits / proof), so a skimmer builds a map of
+         the page from the labels alone. The label owns the big gap above, the
+         headline sits tight beneath it (proximity = they belong together). ---- */
+      .kicker {
+        margin: 112px 0 14px;
+        text-align: center;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--teal);
+      }
+      .kicker + .section-title {
+        margin-top: 0;
+      }
+      @media (min-width: 1024px) {
+        .kicker {
+          margin-top: 144px;
+        }
+      }
+      .divider + .kicker {
+        margin-top: clamp(56px, 8vw, 80px);
+      }
+
+      /* ---- reading text: ~60 characters per line (the 45–75 comfort band),
+         generous line height, one idea per short paragraph, and the one
+         sentence that carries the argument set in a brighter weight so a
+         skimmer still gets it. ---- */
+      .prose {
+        max-width: 60ch;
+        margin-inline: auto;
+      }
+      .prose p,
+      .lede {
+        margin: 0 0 1.4em;
+        font-size: 0.975rem;
+        line-height: 1.7;
+        color: rgba(var(--fg-rgb), calc(0.78 + var(--text-boost, 0)));
+        text-wrap: pretty;
+      }
+      .prose p:last-child {
+        margin-bottom: 0;
+      }
+      .prose .lead {
+        font-size: 1.075rem;
+        line-height: 1.6;
+        color: rgba(var(--fg-rgb), calc(0.92 + var(--text-boost, 0)));
+      }
+      .prose strong {
+        font-weight: 600;
+        color: var(--white);
+      }
+      .lede {
+        font-size: 1.05rem;
+        color: rgba(var(--fg-rgb), calc(0.88 + var(--text-boost, 0)));
+        max-width: 34em;
+        margin-inline: auto;
+        text-align: center;
+      }
+
+      /* ---- cards: the "trust" tile language, a corner of brand light on a
+         faint glass fill. The spotlight is the only hover-driven light and
+         follows the pointer, so it says "this is the one you're on". ---- */
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      @media (min-width: 600px) {
+        .grid.two {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .grid.three {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .card {
+        position: relative;
+        overflow: hidden;
+        padding: 28px 28px 30px;
+        border: 1px solid rgba(var(--fg-rgb), 0.1);
+        border-radius: 22px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+        background:
+          radial-gradient(
+            130% 140% at 15% -20%,
+            rgba(96, 165, 250, 0.26),
+            transparent 55%
+          ),
+          rgba(var(--fg-rgb), 0.03);
+      }
+      .card.teal {
+        background:
+          radial-gradient(
+            130% 140% at 85% -20%,
+            rgba(45, 212, 191, 0.22),
+            transparent 55%
+          ),
+          rgba(var(--fg-rgb), 0.03);
+      }
+      .card.deep {
+        background:
+          radial-gradient(
+            130% 140% at 15% 120%,
+            rgba(29, 78, 216, 0.28),
+            transparent 55%
+          ),
+          rgba(var(--fg-rgb), 0.03);
+      }
+      .card.mix {
+        background:
+          radial-gradient(
+            130% 140% at 85% 120%,
+            rgba(45, 212, 191, 0.2),
+            rgba(96, 165, 250, 0.12) 45%,
+            transparent 65%
+          ),
+          rgba(var(--fg-rgb), 0.03);
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          240px circle at var(--px, 50%) var(--py, 0%),
+          rgba(var(--fg-rgb), 0.07),
+          transparent 70%
+        );
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.45s var(--ease-calm);
+      }
+      .card > * {
+        position: relative;
+        z-index: 1;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1.0625rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--white);
+      }
+      .card p {
+        margin: 0 0 12px;
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: rgba(var(--fg-rgb), calc(0.72 + var(--text-boost, 0)));
+      }
+      .card p:last-child {
+        margin-bottom: 0;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        margin-bottom: 14px;
+        border-radius: 50%;
+        background: rgba(var(--fg-rgb), 0.08);
+        border: 1px solid rgba(var(--fg-rgb), 0.16);
+        color: var(--teal);
+      }
+      .badge svg {
+        width: 19px;
+        height: 19px;
+        overflow: visible;
+      }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        :root:not([data-motion="reduced"]) .card {
+          transition:
+            translate 0.5s var(--ease-soft),
+            box-shadow 0.5s var(--ease-calm),
+            border-color 0.4s var(--ease-calm);
+        }
+        :root:not([data-motion="reduced"]) .card:hover {
+          translate: 0 -4px;
+          border-color: rgba(var(--fg-rgb), 0.2);
+          box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+        }
+        :root:not([data-motion="reduced"]) .card:hover::after {
+          opacity: 1;
+        }
+      }
+      :root[data-contrast="high"] .card,
+      :root[data-contrast="high"] .badge,
+      :root[data-contrast="high"] .eyebrow {
+        border-color: rgba(var(--fg-rgb), 0.45);
+      }
+
+      /* ---- check mark / strike-through: drawn in as the card arrives, so the
+         eye is told the thing was ticked (or struck) at that moment ---- */
+      .tick path {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 0.7s var(--ease-calm);
+        transition-delay: calc(var(--sd, 0) * 90ms + 350ms);
+      }
+      .js .scroll-reveal:not(.in-view) .tick path {
+        stroke-dashoffset: 1;
+      }
+
+      /* ---- buttons ---- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 22px;
+        border: 1px solid rgba(var(--fg-rgb), var(--control-border-alpha));
+        border-radius: 999px;
+        background: rgba(var(--fg-rgb), 0.04);
+        color: var(--white);
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          background 0.3s var(--ease-calm),
+          border-color 0.3s var(--ease-calm),
+          scale 0.3s var(--ease-soft);
+      }
+      .btn:hover,
+      .btn:focus-visible {
+        background: rgba(var(--fg-rgb), 0.09);
+        border-color: rgba(var(--fg-rgb), 0.3);
+      }
+      .btn:active {
+        scale: 0.97;
+      }
+      .btn svg {
+        flex-shrink: 0;
+        color: var(--teal);
+        transition: translate 0.4s var(--ease-soft);
+      }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        :root:not([data-motion="reduced"]) .btn:hover svg {
+          translate: 2px -2px;
+        }
+      }
+      .cta {
+        text-align: center;
+      }
+      .cta p {
+        max-width: 30em;
+        margin: 0 auto 22px;
+        color: rgba(var(--fg-rgb), calc(0.78 + var(--text-boost, 0)));
+        font-size: 1rem;
+        text-wrap: balance;
+      }
+      .link-pill {
+        display: inline-block;
+        padding: 3px 12px;
+        border: 1px solid rgba(45, 212, 191, 0.35);
+        border-radius: 999px;
+        color: var(--teal);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          background 0.3s var(--ease-calm),
+          border-color 0.3s var(--ease-calm);
+      }
+      .link-pill:hover,
+      .link-pill:focus-visible {
+        background: rgba(45, 212, 191, 0.12);
+        border-color: var(--teal);
+      }
+
+      footer {
+        position: relative;
+        z-index: 2;
+        flex: 0 0 auto;
+        margin-top: 88px;
+        padding: 0 18px calc(24px + env(safe-area-inset-bottom));
+        text-align: center;
+        font-size: 0.75rem;
+        letter-spacing: 0.02em;
+        color: rgba(var(--fg-rgb), calc(0.4 + var(--text-boost, 0)));
+      }
+      footer p {
+        margin: 0 0 8px;
+      }
+      footer a {
+        color: var(--gray);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(96, 165, 250, 0.5);
+        transition:
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+      footer a:hover,
+      footer a:focus-visible {
+        color: var(--purple-light);
+        border-color: var(--purple-light);
+      }
+
+      /* ---- page-load stagger, then below-the-fold reveal ---- */
+      .reveal {
+        opacity: 0;
+        animation: revealIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: calc(150ms + var(--d) * 110ms);
+      }
+      @keyframes revealIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .js .scroll-reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(var(--sd, 0) * 90ms);
+      }
+      .js .scroll-reveal.in-view {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Reduced motion, same balance as the home page: nothing travels,
+         scales or springs, but arrivals are not abrupt either. Content eases
+         in on a short opacity-only fade, and every beat is still held. */
+      @keyframes rm-fade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        #progress {
+          transition: none;
+        }
+
+      :root:root .reveal {
+        animation-name: rm-fade !important;
+        animation-duration: 0.45s !important;
+        animation-timing-function: ease !important;
+        animation-fill-mode: both !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: calc(150ms + var(--d, 0) * 70ms) !important;
+      }
+      :root:root.js .scroll-reveal {
+        transform: none !important;
+        transition: opacity 0.45s ease calc(var(--sd, 0) * 60ms) !important;
+      }
+      :root:root .tick path,
+      :root:root .strike::after {
+        transition: none !important;
+        stroke-dashoffset: 0 !important;
+        transform: none !important;
+      }
+      :root:root .card,
+      :root:root .btn,
+      :root:root .back,
+      :root:root .back svg,
+      :root:root .btn svg {
+        transition: none !important;
+      }
+      :root:root .card::after {
+        display: none;
+      }
+      }
+
+      :root[data-motion="reduced"]:root .reveal {
+        animation-name: rm-fade !important;
+        animation-duration: 0.45s !important;
+        animation-timing-function: ease !important;
+        animation-fill-mode: both !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: calc(150ms + var(--d, 0) * 70ms) !important;
+      }
+      :root[data-motion="reduced"]:root.js .scroll-reveal {
+        transform: none !important;
+        transition: opacity 0.45s ease calc(var(--sd, 0) * 60ms) !important;
+      }
+      :root[data-motion="reduced"]:root .tick path,
+      :root[data-motion="reduced"]:root .strike::after {
+        transition: none !important;
+        stroke-dashoffset: 0 !important;
+        transform: none !important;
+      }
+      :root[data-motion="reduced"]:root .card,
+      :root[data-motion="reduced"]:root .btn,
+      :root[data-motion="reduced"]:root .back,
+      :root[data-motion="reduced"]:root .back svg,
+      :root[data-motion="reduced"]:root .btn svg {
+        transition: none !important;
+      }
+      :root[data-motion="reduced"]:root .card::after {
+        display: none;
+      }
+      :root[data-motion="reduced"] #progress {
+        transition: none;
+      }
+
+      /* ---- privacy: the "zero" row ---- */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: clamp(48px, 8vw, 72px);
+      }
+      .stat {
+        text-align: center;
+        padding: 22px 8px 20px;
+      }
+      .stat b {
+        display: block;
+        font-size: clamp(2.6rem, 1.6rem + 4vw, 4rem);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--white);
+      }
+      .stat span {
+        display: block;
+        margin-top: 8px;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(var(--fg-rgb), calc(0.6 + var(--text-boost, 0)));
+      }
+      /* The fifth promise has no partner, so it spans the row. */
+      @media (min-width: 600px) {
+        .promises > .card:last-child:nth-child(odd) {
+          grid-column: 1 / -1;
+        }
+      }
+      .promises {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .eu-ring {
+        display: block;
+        width: 54px;
+        height: 54px;
+        margin-bottom: 14px;
+        color: var(--purple-light);
+      }
+
+      /* ---- phones: one column means every card is full width, so the
+         desktop tile proportions leave a lot of box around a little text.
+         Tighten the rhythm and turn the promises into a checklist row
+         (tick beside the text) instead of a stack of tall tiles. ---- */
+      @media (max-width: 599px) {
+        .section-title {
+          margin: 80px 0 28px;
+        }
+        .kicker {
+          margin-top: 88px;
+        }
+        .kicker + .section-title {
+          margin-top: 0;
+        }
+        .grid {
+          gap: 14px;
+        }
+        .card {
+          padding: 22px 20px 24px;
+          border-radius: 18px;
+        }
+        .card h3 {
+          margin-bottom: 6px;
+          font-size: 1rem;
+        }
+        .stats {
+          gap: 10px;
+        }
+        .stat {
+          padding: 16px 4px 14px;
+        }
+        .stat span {
+          margin-top: 6px;
+          font-size: 0.6875rem;
+          letter-spacing: 0.04em;
+          line-height: 1.3;
+        }
+        .promises > .card {
+          display: grid;
+          grid-template-columns: auto 1fr;
+          column-gap: 14px;
+          align-items: start;
+          padding: 20px 20px;
+        }
+        .promises .badge {
+          grid-row: 1 / span 2;
+          width: 30px;
+          height: 30px;
+          margin: 1px 0 0;
+        }
+        .promises .badge svg {
+          width: 15px;
+          height: 15px;
+        }
+        .promises h3 {
+          margin-bottom: 3px;
+        }
+        .promises p {
+          grid-column: 2;
+        }
+        .eu-ring {
+          width: 40px;
+          height: 40px;
+          margin-bottom: 10px;
+        }
+        .lede {
+          font-size: 0.975rem;
+          text-align: left;
+        }
+      }
+
+      /* ---- the policy text itself: left-aligned, numbered, no reveal
+         animation (a tall block would wait too long to appear). ---- */
+      .policy {
+        max-width: 64ch;
+        margin-inline: auto;
+      }
+      .policy .status {
+        margin-bottom: 28px;
+        padding: 16px 20px;
+        border: 1px solid rgba(var(--fg-rgb), 0.16);
+        border-radius: 16px;
+        background: rgba(var(--fg-rgb), 0.04);
+      }
+      .policy .status p {
+        margin: 0;
+      }
+      .policy nav ol {
+        margin: 0;
+        padding-left: 1.6em;
+        font-size: 0.95rem;
+      }
+      .policy nav a {
+        display: inline-block;
+        padding: 5px 0;
+      }
+      .policy section {
+        margin-top: 52px;
+        scroll-margin-top: 24px;
+      }
+      .policy h3 {
+        margin: 0 0 14px;
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+      }
+      .policy p,
+      .policy section li,
+      .policy td {
+        font-size: 0.975rem;
+        line-height: 1.65;
+        color: rgba(var(--fg-rgb), calc(0.82 + var(--text-boost, 0)));
+      }
+      .policy p,
+      .policy ul {
+        margin: 0 0 1.1em;
+      }
+      .policy ul {
+        padding-left: 1.2em;
+      }
+      .policy section li {
+        margin-bottom: 0.45em;
+      }
+      .policy strong {
+        font-weight: 600;
+        color: var(--white);
+      }
+      .policy a {
+        overflow-wrap: anywhere;
+      }
+      .policy table {
+        width: 100%;
+        margin: 0 0 1.4em;
+        border-collapse: collapse;
+      }
+      .policy th {
+        padding: 0 14px 10px 0;
+        text-align: left;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--gray);
+      }
+      .policy td {
+        padding: 12px 14px 12px 0;
+        border-top: 1px solid rgba(var(--fg-rgb), 0.14);
+        vertical-align: top;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      /* Open facts, to be filled in before this page goes live. */
+      .todo {
+        padding: 1px 6px;
+        border-radius: 5px;
+        background: #fde68a;
+        color: #1c1917;
+      }
+      .stats-note {
+        margin: 14px 0 0;
+        text-align: center;
+        font-size: 0.8125rem;
+        color: var(--gray);
+      }
+      .langs {
+        margin: 24px 0 0;
+        font-size: 0.875rem;
+      }
+      @media (max-width: 599px) {
+        .policy thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        .policy tr {
+          display: block;
+          padding: 14px 0;
+          border-top: 1px solid rgba(var(--fg-rgb), 0.14);
+        }
+        .policy td {
+          display: block;
+          padding: 0 0 6px;
+          border: 0;
+        }
+        .policy td:first-child {
+          font-weight: 600;
+          color: var(--white);
+        }
+        .policy td:not(:first-child)::before {
+          content: attr(data-label) ": ";
+          color: var(--gray);
+        }
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          // Lets the CSS hide scroll-reveal content only when JS can reveal it.
+          root.classList.add("js");
+          // Light mode is temporarily hidden as an option (not yet
+          // optimized) — dark stays forced regardless of any stored
+          // "ac-theme" preference from before this was disabled.
+          var size = localStorage.getItem("ac-text-size");
+          if (size === "lg" || size === "xl") root.dataset.textSize = size;
+          var contrast = localStorage.getItem("ac-contrast");
+          if (
+            contrast === "high" ||
+            (contrast !== "off" &&
+              window.matchMedia("(prefers-contrast: more)").matches)
+          )
+            root.dataset.contrast = "high";
+          if (localStorage.getItem("ac-motion") === "reduced")
+            root.dataset.motion = "reduced";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+    <div class="a11y-widget" id="a11yWidget">
+      <button
+        type="button"
+        id="a11yToggle"
+        class="a11y-toggle"
+        aria-expanded="false"
+        aria-controls="a11yPanel"
+        aria-label="Barrierefreiheit"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <circle cx="9" cy="6" r="2" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <circle cx="15" cy="12" r="2" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+          <circle cx="9" cy="18" r="2" />
+        </svg>
+        <span class="a11y-toggle-label">Barrierefreiheit</span>
+      </button>
+
+      <div
+        id="a11yPanel"
+        class="a11y-panel"
+        role="group"
+        aria-label="Barrierefreiheit"
+      >
+        <p class="a11y-panel-heading">Barrierefreiheit</p>
+
+        <div class="a11y-row">
+          <span class="a11y-row-label">Textgröße</span>
+          <div class="a11y-stepper" role="group" aria-label="Textgröße">
+            <button
+              type="button"
+              id="a11yTextDecrease"
+              aria-label="Text verkleinern"
+            >
+              A−
+            </button>
+            <button
+              type="button"
+              id="a11yTextReset"
+              aria-label="Textgröße zurücksetzen"
+              aria-pressed="true"
+            >
+              A
+            </button>
+            <button
+              type="button"
+              id="a11yTextIncrease"
+              aria-label="Text vergrößern"
+            >
+              A+
+            </button>
+          </div>
+        </div>
+
+        <label class="a11y-toggle-row">
+          <span class="a11y-row-label">Hoher Kontrast</span>
+          <input type="checkbox" role="switch" id="a11yContrastToggle" />
+        </label>
+
+        <label class="a11y-toggle-row">
+          <span class="a11y-row-label">Weniger Bewegung</span>
+          <input type="checkbox" role="switch" id="a11yMotionToggle" />
+        </label>
+        <div
+          id="a11yMotionNote"
+          class="a11y-note"
+          role="note"
+          hidden
+        >
+          <p class="a11y-note-title">Bewegung ist schon reduziert</p>
+          <p>
+            Dein Gerät ist auf weniger Bewegung eingestellt. Diese Seite richtet sich danach, deshalb bleibt der Schalter oben an.
+          </p>
+          <p>
+            <strong>So änderst du das:</strong> auf dem iPhone unter Einstellungen &rsaquo; Bedienungshilfen &rsaquo; Bewegung, auf Android in den Einstellungen unter Bedienungshilfen.
+          </p>
+        </div>
+
+        <button type="button" id="a11yReset" class="a11y-reset">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          Zurücksetzen
+        </button>
+      </div>
+    </div>
+    <div class="glow" aria-hidden="true"></div>
+    <div id="progress" aria-hidden="true"></div>
+    <main id="main-content" class="wrap">
+      <a class="back reveal" style="--d: 0" href="../../">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        AfterCare
+      </a>
+
+      <header class="hero">
+          <div class="logo-badge reveal" style="--d: 1">
+            <img src="../../visual-assets/aftercare-logo.svg" alt="" width="48" height="48" decoding="async" />
+            <div class="logo-badge-text">
+              <span class="logo-badge-name">AfterCare</span>
+              <span class="app-subtitle">App für anonyme STI-Meldungen</span>
+            </div>
+          </div>
+        <div class="eyebrow reveal" style="--d: 2">Datenschutzerklärung</div>
+        <h1 class="reveal" style="--d: 3">Wir verfolgen dich nicht.</h1>
+        <p class="dek reveal" style="--d: 4">
+          Keine Cookies, keine Werbetechnik, kein Profil von dir. Hier steht in einfacher Sprache, was Website und App mit Daten machen.
+        </p>
+        <p class="langs reveal" style="--d: 5"><a href="../" lang="en" hreflang="en">Read in English</a></p>
+      </header>
+
+      <div class="stats">
+        <div class="card stat scroll-reveal" style="--sd: 0"><b>0</b><span>Cookies</span></div>
+        <div class="card teal stat scroll-reveal" style="--sd: 1"><b>0</b><span>Analyse-Dienste</span></div>
+        <div class="card deep stat scroll-reveal" style="--sd: 2"><b>0</b><span>Fremde Skripte</span></div>
+      </div>
+      <p class="stats-note">Auf dieser Website</p>
+      <div class="divider scroll-reveal" aria-hidden="true"></div>
+
+      <div class="kicker scroll-reveal">Das Versprechen</div>
+      <h2 class="section-title scroll-reveal">Was wir versprechen.</h2>
+      <ul class="grid two promises">
+          <li class="card scroll-reveal" style="--sd: 0">
+            <span class="badge"><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5" /></svg></span>
+            <h3>Auf deinem Handy verschlüsselt</h3>
+            <p>Die Infektion in einer Meldung wird auf deinem Handy verschlüsselt. Nur das Handy der anderen Person kann sie lesen, nicht unser Server.</p>
+          </li>
+          <li class="card teal scroll-reveal" style="--sd: 1">
+            <span class="badge"><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5" /></svg></span>
+            <h3>Keine Tracker</h3>
+            <p>Kein Google Analytics, kein Meta Pixel, keine fremden Skripte, weder auf der Website noch in der App.</p>
+          </li>
+          <li class="card deep scroll-reveal" style="--sd: 0">
+            <span class="badge"><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5" /></svg></span>
+            <h3>Keine Werbetechnik</h3>
+            <p>Keine Datenhändler. Wir verkaufen oder vermieten nichts über dich.</p>
+          </li>
+          <li class="card mix scroll-reveal" style="--sd: 1">
+            <span class="badge"><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5" /></svg></span>
+            <h3>Keine Konten</h3>
+            <p>Die App fragt nie nach deinem Namen, deiner E-Mail-Adresse oder Telefonnummer.</p>
+          </li>
+          <li class="card scroll-reveal" style="--sd: 0">
+            <span class="badge"><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5" /></svg></span>
+            <h3>Kein Profil</h3>
+            <p>Wir werten dein Verhalten nicht aus und erstellen kein Profil von dir.</p>
+          </li>
+      </ul>
+
+      <div class="kicker scroll-reveal">Im Detail</div>
+      <h2 class="section-title scroll-reveal">Die ganze Erklärung.</h2>
+      <div class="policy">
+        <div class="status"><p><strong>Vor dem Start:</strong> Die AfterCare-App ist noch nicht im App Store. Die Abschnitte zur App beschreiben, wie sie zum Start funktionieren wird.</p></div>
+        <nav aria-label="Inhalt">
+          <ol>
+          <li><a href="#who">Wer verantwortlich ist</a></li>
+          <li><a href="#phone">Was die App auf deinem Handy speichert</a></li>
+          <li><a href="#server">Was unser Server speichert</a></li>
+          <li><a href="#alerts">Was eine Meldung verrät</a></li>
+          <li><a href="#basis">Warum wir das dürfen</a></li>
+          <li><a href="#others">Wer sonst Daten erhält</a></li>
+          <li><a href="#delete">So löschst du deine Daten</a></li>
+          <li><a href="#rights">Deine Rechte</a></li>
+          <li><a href="#website">Diese Website</a></li>
+          <li><a href="#changes">Änderungen</a></li>
+          </ol>
+        </nav>
+      <section id="who">
+        <h3>1. Wer verantwortlich ist</h3>
+        <p><mark class="todo">[Name und Rechtsform der Organisation, Straße, PLZ, Ort]</mark></p>
+        <p>E-Mail: <a href="mailto:contact@after-care.eu">contact@after-care.eu</a></p>
+        <p>Datenschutzbeauftragte Person: <mark class="todo">[Name oder Firma, E-Mail]</mark></p>
+      </section>
+      <section id="phone">
+        <h3>2. Was die App auf deinem Handy speichert</h3>
+        <p>Angaben zu deiner sexuellen Gesundheit bleiben im geschützten Speicher deines Handys. Wir können sie nicht lesen, und sie werden nicht über ein Backup auf ein anderes Handy übertragen.</p>
+        <ul>
+          <li>Codes und Schlüssel der Karten, die du gescannt hast</li>
+          <li>Meldungen, die du bekommen hast</li>
+          <li>über welche Infektionen du Kontakte informiert hast und wann</li>
+          <li>Datum und Ergebnis deines letzten Tests pro Infektion, falls du sie einträgst</li>
+          <li>die Stunden, in denen du in den letzten 30 Tagen Meldungen gesendet hast, um Missbrauch zu begrenzen</li>
+          <li>Einstellungen wie Sprache und App-Symbol</li>
+        </ul>
+        <p>Die Kamera sucht nur nach einem QR-Code. Fotos oder Videos werden nicht gespeichert. Face ID, Touch ID und dein Code werden von deinem Handy geprüft. Wir erhalten sie nie.</p>
+      </section>
+      <section id="server">
+        <h3>3. Was unser Server speichert</h3>
+        <p>Der Server reicht verschlüsselte Nachrichten zwischen Handys weiter. Er erhält nie deinen Namen, deine E-Mail-Adresse, Telefonnummer, deinen Standort oder deine Testergebnisse.</p>
+        <table>
+          <thead><tr><th scope="col">Daten</th><th scope="col">Wozu</th><th scope="col">Wie lange</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Daten">Eine Zufallsnummer für dein Handy, nur als Prüfwert (Hash) gespeichert</td><td data-label="Wozu">Um zu wissen, für welches Handy eine Nachricht ist</td><td data-label="Wie lange">180 Tage nach deiner letzten Nutzung</td></tr>
+            <tr><td data-label="Daten">Push-Adresse deines Handys, Gerätetyp, Sprache sowie Datum der ersten und letzten Nutzung</td><td data-label="Wozu">Um deinem Handy zu sagen, dass eine Nachricht wartet</td><td data-label="Wie lange">180 Tage nach deiner letzten Nutzung</td></tr>
+            <tr><td data-label="Daten">Zwei verschlüsselte Kontaktpakete pro Karte</td><td data-label="Wozu">Damit zwei Handys einander finden</td><td data-label="Wie lange">Bis beide Handys bestätigt haben, höchstens 180 Tage</td></tr>
+            <tr><td data-label="Daten">Ein Hash benutzter Karten</td><td data-label="Wozu">Damit niemand sonst einer Karte beitreten kann</td><td data-label="Wie lange">180 Tage</td></tr>
+            <tr><td data-label="Daten">Dein Postfach für jede Karte, als Hash gespeichert</td><td data-label="Wozu">Um Meldungen zu empfangen</td><td data-label="Wie lange">180 Tage nach dem Scan</td></tr>
+            <tr><td data-label="Daten">Verschlüsselte Meldungen und das Datum, an dem sie ankamen</td><td data-label="Wozu">Um sie zuzustellen</td><td data-label="Wie lange">Bis deine App sie abholt, höchstens 30 Tage</td></tr>
+            <tr><td data-label="Daten">Eine Zufallsnummer pro Meldung</td><td data-label="Wozu">Damit keine Meldung doppelt gesendet wird</td><td data-label="Wie lange">30 Tage</td></tr>
+          </tbody>
+        </table>
+        <p>Außerdem zählen wir Tagessummen, zum Beispiel wie viele Meldungen gesendet wurden. Dafür teilt deine App dem Server mit, wenn du sie an einem Tag oder in einem Monat zum ersten Mal öffnest. Die Summen enthalten keine Gerätenummer und nichts über dich.</p>
+        <p>Diese Daten enthalten keinen Namen, gehören aber trotzdem zu einem bestimmten Handy. Rechtlich sind sie pseudonym, nicht anonym, und wir schützen sie wie Gesundheitsdaten.</p>
+      </section>
+      <section id="alerts">
+        <h3>4. Was eine Meldung verrät</h3>
+        <p>Eine Meldung zeigt die Infektion und den Tag, an dem sie gesendet wurde. Auf dem Sperrbildschirm steht nur, dass du eine neue Nachricht hast.</p>
+        <p><strong>Eine Meldung sagt nie, wer sie gesendet hat, aber die andere Person kann es vielleicht erraten.</strong> Wenn sie sich nur mit einer oder wenigen Personen verbunden hat, kann sie darauf kommen, dass du es warst. Denk daran, bevor du sendest, vor allem wenn du Angst vor der Reaktion hast.</p>
+        <p>Wir prüfen nicht, ob jemand wirklich positiv getestet wurde. Eine Meldung ist ein Grund, dich testen zu lassen. Sie ist keine Diagnose, und keine Meldung bedeutet nicht, dass du gesund bist.</p>
+      </section>
+      <section id="basis">
+        <h3>5. Warum wir das dürfen</h3>
+        <ul>
+          <li><strong>Die App:</strong> deine ausdrückliche Einwilligung (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO). Die App fragt dich vor deinem ersten Scan. Du kannst deine Einwilligung jederzeit über „Meine Daten löschen“ in den Einstellungen widerrufen. Was vorher geschah, bleibt rechtmäßig.</li>
+          <li><strong>Betrieb der Website und Schutz unserer Server:</strong> unser berechtigtes Interesse an einem sicheren Dienst (Art. 6 Abs. 1 lit. f DSGVO).</li>
+          <li><strong>Antworten auf deine E-Mails:</strong> unser berechtigtes Interesse, dir zu antworten (Art. 6 Abs. 1 lit. f DSGVO), oder deine Einwilligung, wenn du uns etwas über deine Gesundheit schreibst.</li>
+        </ul>
+        <p>Die Nutzung der App ist freiwillig. Ohne die genannten Daten kann sie dich mit niemandem verbinden und keine Meldungen zustellen.</p>
+        <p>Die App ist für Menschen ab <mark class="todo">[18, zu bestätigen]</mark> Jahren.</p>
+        <p>Dein Handy ermittelt, welche Kontakte informiert werden und ob ein Test eine Meldung abdeckt. Wir treffen keine automatisierten Entscheidungen mit rechtlicher Wirkung über dich.</p>
+      </section>
+      <section id="others">
+        <h3>6. Wer sonst Daten erhält</h3>
+        <ul>
+          <li><strong>Scalingo SAS</strong>, Straßburg, Frankreich, betreibt für uns Website, Server und Datenbank. Die Daten liegen in Frankreich.</li>
+          <li><strong>Apple</strong> stellt die Push-Nachricht zu. Apple erhält die Push-Adresse deines Handys und einen allgemeinen Text, dass du eine neue Nachricht hast, nie die Infektion. Apple kann das außerhalb der EU verarbeiten. <mark class="todo">[Apple-Unternehmen und Rechtsgrundlage der Übermittlung, zu bestätigen]</mark></li>
+          <li><strong>Die Person, mit der du dich verbunden hast.</strong> Ihr Handy speichert die Zufallsnummern, die es braucht, um dir eine Meldung zu senden.</li>
+          <li><mark class="todo">[E-Mail-Anbieter für contact@after-care.eu]</mark></li>
+        </ul>
+        <p>Wir verkaufen keine Daten und geben sie nicht an Werbefirmen. Die App verlinkt auf andere Websites, etwa den European Test Finder. Dort gelten deren eigene Datenschutzerklärungen.</p>
+      </section>
+      <section id="delete">
+        <h3>7. So löschst du deine Daten</h3>
+        <p>Öffne in der App die Einstellungen und wähle <strong>Meine Daten löschen</strong>. Das löscht deine Daten zuerst auf unserem Server und dann auf deinem Handy.</p>
+        <ul>
+          <li><strong>Mach das, bevor du die App löschst.</strong> Wenn du nur die App löschst, laufen die Daten auf dem Server nach den oben genannten Fristen ab.</li>
+          <li>Die Stunden deiner letzten Meldungen bleiben bis zu 30 Tage auf deinem Handy, damit das Sendelimit weiter gilt.</li>
+          <li>Bereits gesendete Meldungen bleiben auf dem Handy der anderen Person.</li>
+          <li>Kopien in Datenbank-Backups werden überschrieben nach <mark class="todo">[4 Wochen, abhängig vom Hosting-Tarif]</mark>.</li>
+        </ul>
+      </section>
+      <section id="rights">
+        <h3>8. Deine Rechte</h3>
+        <p>Du kannst eine Kopie deiner Daten verlangen und uns bitten, sie zu berichtigen, zu löschen, ihre Nutzung einzuschränken oder sie dir zu übergeben. Du kannst allem widersprechen, was wir aufgrund unseres berechtigten Interesses tun.</p>
+        <p>Schreib an <a href="mailto:contact@after-care.eu">contact@after-care.eu</a>. Weil die App keine Konten hat, können wir meist nicht erkennen, welche Daten auf dem Server deine sind. Bitte schick uns keine Gesundheitsdaten, um das zu beweisen. Die App selbst zeigt dir deine Meldungen und Tests, und du kannst dort alles löschen.</p>
+        <p>Du kannst dich auch bei einer Datenschutzbehörde beschweren, zum Beispiel in Berlin: Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin, <a href="https://www.datenschutz-berlin.de/beschwerde">datenschutz-berlin.de/beschwerde</a>.</p>
+      </section>
+      <section id="website">
+        <h3>9. Diese Website</h3>
+        <p>Diese Website setzt keine Cookies und nutzt keine Analyse-Dienste. Wenn du Textgröße, Kontrast oder Bewegung änderst, merkt sich dein Browser diese Wahl. Sie wird nicht an uns gesendet.</p>
+        <p>Jeder Webserver sieht die IP-Adresse des Geräts, das eine Seite abruft. Wir speichern sie nicht. <mark class="todo">[Zu bestätigen: Die Router-Logs von Scalingo sind für Website und App-Server ausgeschaltet]</mark></p>
+        <p>Wenn du eine Karte ohne die App scannst, öffnet sich eine Seite auf dieser Website. Der geheime Teil des Kartencodes bleibt in deinem Browser und wird nicht an unseren Server gesendet.</p>
+      </section>
+      <section id="changes">
+        <h3>10. Änderungen</h3>
+        <p>Wenn wir ändern, wie wir deine Daten nutzen, aktualisieren wir diese Seite. Braucht die Änderung deine Einwilligung, fragt dich die App erneut.</p>
+        <p>Zuletzt aktualisiert: <mark class="todo">[Datum der Veröffentlichung]</mark></p>
+      </section>
+      </div>
+
+      <div class="kicker scroll-reveal">Der Grund</div>
+      <h2 class="section-title scroll-reveal">Warum das nicht verhandelbar ist.</h2>
+      <div class="prose scroll-reveal">
+        <p class="lead">
+          AfterCare soll ein schwieriges Gespräch leichter machen: jemandem ohne
+          Namen zu sagen, dass ein Kontakt mit einer STI möglich war.
+        </p>
+        <p>
+          Das geht nur mit Vertrauen. <strong>Dieses Vertrauen ist weg, sobald eine
+          Gesundheits-App heimlich ein Profil anlegt</strong>, wer du bist, mit
+          wem du zusammen warst oder wonach du gesucht hast.
+        </p>
+        <p>
+          Bei sexueller Gesundheit kann so ein Profil dazu führen, dass jemand
+          geoutet oder ausgegrenzt wird, oder Schlimmeres.
+        </p>
+        <p>
+          Wir finanzieren uns nicht durch Werbung oder Datenverkauf, und das
+          bleibt so. <a class="link-pill" href="../../funding/">So finanzieren wir uns</a>
+        </p>
+      </div>
+
+      <div class="kicker scroll-reveal">Der Beleg</div>
+      <h2 class="section-title scroll-reveal">In Europa gemacht. Offen einsehbar.</h2>
+      <div class="grid two">
+        <div class="card scroll-reveal" style="--sd: 0">
+          <svg class="eu-ring" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="1.3" /><circle cx="16" cy="5.07" r="1.3" /><circle cx="18.93" cy="8" r="1.3" /><circle cx="20" cy="12" r="1.3" /><circle cx="18.93" cy="16" r="1.3" /><circle cx="16" cy="18.93" r="1.3" /><circle cx="12" cy="20" r="1.3" /><circle cx="8" cy="18.93" r="1.3" /><circle cx="5.07" cy="16" r="1.3" /><circle cx="4" cy="12" r="1.3" /><circle cx="5.07" cy="8" r="1.3" /><circle cx="8" cy="5.07" r="1.3" /></svg>
+          <h3>In Europa entwickelt und gehostet</h3>
+          <p>
+            AfterCare läuft auf europäischer Infrastruktur und wird von einem europäischen
+            Team entwickelt, nicht über Werbe- oder Analyseplattformen aus den USA.
+          </p>
+        </div>
+        <div class="card mix scroll-reveal" style="--sd: 1">
+          <svg class="eu-ring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5" /><path d="m16 7 5 5-5 5" /><path d="m14 4-4 16" /></svg>
+          <h3>Offener Quellcode</h3>
+          <p>
+            Du musst uns das nicht glauben: Der Quellcode von AfterCare ist offen. Jeder kann nachlesen, was die App tut und was nicht.
+          </p>
+        </div>
+      </div>
+
+      <div class="kicker scroll-reveal">Noch unsicher?</div>
+      <h2 class="section-title scroll-reveal">Fragen.</h2>
+      <div class="cta scroll-reveal">
+        <p>Wenn etwas unklar ist oder du uns direkt etwas fragen möchtest:</p>
+        <a class="btn" href="mailto:contact@after-care.eu">
+          contact@after-care.eu
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+        </a>
+      </div>
+    </main>
+
+    <footer class="reveal" style="--d: 8">
+      <p><a href="../../">← Zurück zu AfterCare</a> · <a href="../../funding/">Finanzierung (Englisch)</a> · <a href="../../partners/">Für Fachleute (Englisch)</a></p>
+      <p>AfterCare · Datenschutz zuerst</p>
+    </footer>
+    <script src="../../assets/a11y-panel.js" defer></script>
+    <script>
+      (function () {
+        var els = document.querySelectorAll(".scroll-reveal");
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("in-view");
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.15 },
+          );
+          els.forEach(function (el) {
+            io.observe(el);
+          });
+        } else {
+          els.forEach(function (el) {
+            el.classList.add("in-view");
+          });
+        }
+
+        var bar = document.getElementById("progress");
+        if (bar) {
+          var update = function () {
+            var h = document.documentElement;
+            var max = h.scrollHeight - h.clientHeight;
+            bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+          };
+          window.addEventListener("scroll", update, { passive: true });
+          window.addEventListener("resize", update);
+          update();
+        }
+
+        // Spotlight follows the pointer across a card. Fine pointers only.
+        try {
+          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            document.querySelectorAll(".card").forEach(function (card) {
+              card.addEventListener(
+                "pointermove",
+                function (e) {
+                  var r = card.getBoundingClientRect();
+                  card.style.setProperty("--px", e.clientX - r.left + "px");
+                  card.style.setProperty("--py", e.clientY - r.top + "px");
+                },
+                { passive: true },
+              );
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>
