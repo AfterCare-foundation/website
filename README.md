@@ -13,6 +13,7 @@ This repository is the site: the pages, styles, scripts, and images. The product
 | --- | --- |
 | `/` | Marketing page |
 | `/privacy/` | Privacy policy |
+| `/medical-sources/` | The medical guidelines behind the app, in English and German (`/medical-sources/de/`). Keep the numbers in step with `docs/medical-sources.md` in the app repo |
 | `/funding/` | How the project is funded |
 | `/partners/` | Corporate-style page for clinicians, researchers and funders: ECDC charts, approach, sources |
 | `/connect/` | Where a card's QR code leads without the app: "Keep your card", in English and German. How to switch it when the app is out is written at the top of the file |
