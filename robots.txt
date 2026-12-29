@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# Redirect stub, nothing to index.
+# Only for people who scanned a card.
 Disallow: /connect/
 
 Sitemap: https://www.after-care.eu/sitemap.xml

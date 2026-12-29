@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["K365J9JD93.eu.after-care.app"],
+        "components": [
+          { "/": "/connect", "comment": "The link in a card's QR code" },
+          { "/": "/connect/" }
+        ]
+      }
+    ]
+  }
+}
