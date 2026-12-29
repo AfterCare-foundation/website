@@ -15,7 +15,7 @@ This repository is the site: the pages, styles, scripts, and images. The product
 | `/privacy/` | Privacy policy |
 | `/funding/` | How the project is funded |
 | `/partners/` | Corporate-style page for clinicians, researchers and funders: ECDC charts, approach, sources |
-| `/connect/` | Redirects to `/` |
+| `/connect/` | Where a card's QR code leads without the app: "Keep your card", in English and German. How to switch it when the app is out is written at the top of the file |
 
 ## Stack
 
