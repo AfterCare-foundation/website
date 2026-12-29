@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a10" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="The medical guidelines behind AfterCare: how far back partners are notified, when a test is reliable, and which parts are our own reasoning."
+    />
+    <title>Medical sources — AfterCare</title>
+    <link rel="canonical" href="https://www.after-care.eu/medical-sources/" />
+    <link rel="alternate" hreflang="en" href="https://www.after-care.eu/medical-sources/" />
+    <link rel="alternate" hreflang="de" href="https://www.after-care.eu/medical-sources/de/" />
+    <link
+      rel="icon"
+      href="../visual-assets/aftercare-logo.svg"
+      type="image/svg+xml"
+    />
+    <link rel="alternate icon" href="../visual-assets/favicon-32.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../visual-assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../assets/a11y-panel.css" />
+    <script src="../assets/viewport-inset.js" defer></script>
+    <link
+      rel="preload"
+      href="../assets/fonts/poppins-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/poppins-semibold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      /* Self-hosted Poppins — see the longer note in the root index.html.
+         Never a font CDN; only 400 and 600 ship. */
+      @font-face {
+        font-family: "Poppins";
+        src: url("../assets/fonts/poppins-regular.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Poppins";
+        src: url("../assets/fonts/poppins-semibold.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      :root {
+        --bg: #0a0a10;
+        --bg2: #0f0f17;
+        --purple: #1d4ed8;
+        --purple-light: #60a5fa;
+        --teal: #2dd4bf;
+        --white: #f4f4f6;
+        --gray: #9ca3af;
+        --fg-rgb: 244, 244, 246;
+        --control-border-alpha: 0.4;
+        /* Same motion curves as the home page: calm decelerates with no
+           overshoot (colour, fades); soft settles slightly (anything
+           that lifts or scales). */
+        --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-soft: cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+      :root[data-theme="light"] {
+        --bg: #f5f6fa;
+        --bg2: #ffffff;
+        --purple-light: #2563eb;
+        --teal: #0f766e;
+        --white: #14141c;
+        --gray: #4b5563;
+        --fg-rgb: 20, 20, 28;
+        --control-border-alpha: 0.5;
+      }
+      :root[data-text-size="lg"] {
+        font-size: 112.5%;
+      }
+      :root[data-text-size="xl"] {
+        font-size: 125%;
+      }
+      :root[data-contrast="high"] {
+        --gray: var(--white);
+        --control-border-alpha: 0.7;
+        /* Added to the alpha of every dimmed text colour, so they all reach
+           full ink strength; 0 (the default) leaves normal mode untouched. */
+        --text-boost: 1;
+      }
+      /* --teal is also used as text; the light-theme value is only 5.1:1. */
+      :root[data-contrast="high"][data-theme="light"] {
+        --teal: #0a5750;
+      }
+      :root[data-contrast="high"] :focus-visible {
+        outline-width: 3px;
+        outline-offset: 4px;
+      }
+
+      :root[data-motion="reduced"] {
+        scroll-behavior: auto;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+      body {
+        position: relative;
+        background: var(--bg);
+        color: var(--white);
+        font-family: "Poppins", -apple-system, "Segoe UI", Helvetica, Arial,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        -webkit-tap-highlight-color: transparent;
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow-x: hidden;
+        overflow-x: clip;
+        /* Set by assets/viewport-inset.js; 0 outside the Chrome on iOS state
+           where the page renders behind the browser's own toolbars. */
+        padding-top: var(--chrome-top-inset, 0px);
+      }
+      a {
+        color: var(--teal);
+        -webkit-tap-highlight-color: transparent;
+      }
+      :focus-visible {
+        outline: 2px solid var(--purple-light);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      /* ---- scroll progress + ambient glow (same as the home page) ---- */
+      #progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--purple-light), var(--teal));
+        z-index: 100;
+        transition: width 0.1s linear;
+      }
+      .glow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 680px;
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          rgba(29, 78, 216, 0.3),
+          transparent 60%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+      :root[data-theme="light"] .glow {
+        opacity: 0.5;
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 2;
+        flex: 1 0 auto;
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 44px 24px 16px;
+      }
+
+      /* ---- back link: the chevron leans toward where you're going ---- */
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 0;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--gray);
+        text-decoration: none;
+        transition: color 0.3s var(--ease-calm);
+      }
+      .back:hover,
+      .back:focus-visible {
+        color: var(--white);
+      }
+      .back svg {
+        flex-shrink: 0;
+        transition: translate 0.4s var(--ease-soft);
+      }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        :root:not([data-motion="reduced"]) .back:hover svg {
+          translate: -3px 0;
+        }
+      }
+
+      /* ---- hero: the home page's lockup, then eyebrow, headline, dek ---- */
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: clamp(32px, 8vh, 80px) 0 0;
+      }
+      .logo-badge {
+        --logo: clamp(2.7rem, 2rem + 2.4vw, 3.4rem);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.14em;
+        margin-bottom: clamp(36px, 6vw, 52px);
+        font-size: var(--logo);
+        line-height: 1;
+        user-select: none;
+      }
+      .logo-badge img {
+        width: 1.3em;
+        height: 1.3em;
+        object-fit: contain;
+        pointer-events: none;
+        flex-shrink: 0;
+      }
+      .logo-badge-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 1.3em;
+      }
+      .logo-badge-name {
+        display: block;
+        width: fit-content;
+        font-size: 0.8em;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        background: linear-gradient(90deg, #7d47e0 0%, #2dd4bf 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 0.92;
+      }
+      .app-subtitle {
+        position: relative;
+        margin-top: 0.5em;
+        font-size: 0.185em;
+        line-height: 1.2;
+        color: rgba(var(--fg-rgb), calc(0.62 + var(--text-boost, 0)));
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .app-subtitle::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -0.32em;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          rgba(125, 71, 224, 0),
+          rgba(125, 71, 224, 0.5) 20%,
+          rgba(45, 212, 191, 0.5) 80%,
+          rgba(45, 212, 191, 0)
+        );
+      }
+      .eyebrow {
+        display: inline-block;
+        margin: 0 0 28px;
+        padding: 6px 14px;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--gray);
+        background: rgba(var(--fg-rgb), 0.03);
+        border: 1px solid rgba(var(--fg-rgb), 0.14);
+        border-radius: 999px;
+      }
+      h1 {
+        max-width: 18em;
+        margin: 0 0 26px;
+        font-size: clamp(1.9rem, 1.1rem + 3.4vw, 3.1rem);
+        font-weight: 600;
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .dek {
+        max-width: 34em;
+        margin: 0;
+        font-size: clamp(0.95rem, 0.85rem + 0.45vw, 1.075rem);
+        line-height: 1.7;
+        color: rgba(var(--fg-rgb), calc(0.62 + var(--text-boost, 0)));
+        text-wrap: balance;
+      }
+
+      /* Same hairline-with-bloom divider as the home hero. */
+      .divider {
+        position: relative;
+        width: min(300px, 86%);
+        height: 15px;
+        margin: clamp(40px, 6vw, 60px) auto 0;
+        pointer-events: none;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .divider::before {
+        top: 0;
+        width: 100%;
+        height: 15px;
+        background:
+          linear-gradient(
+              90deg,
+              rgba(var(--fg-rgb), 0),
+              rgba(var(--fg-rgb), 0.4) 50%,
+              rgba(var(--fg-rgb), 0)
+            )
+            center / 100% 1px no-repeat,
+          radial-gradient(
+              ellipse 50% 50% at center,
+              rgba(var(--fg-rgb), 0.09),
+              rgba(var(--fg-rgb), 0) 70%
+            )
+            center / 100% 100% no-repeat;
+      }
+      .divider::after {
+        top: 6px;
+        width: 72px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          rgba(var(--fg-rgb), 0),
+          rgba(var(--fg-rgb), 0.66) 42%,
+          rgba(var(--fg-rgb), 0.66) 58%,
+          rgba(var(--fg-rgb), 0)
+        );
+        filter: drop-shadow(0 0 3px rgba(var(--fg-rgb), 0.28));
+      }
+
+      /* ---- section headlines: the home page's "Highlights." register ---- */
+      .section-title {
+        margin: 112px 0 40px;
+        font-size: clamp(1.5rem, 0.9rem + 2.2vw, 2.5rem);
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: var(--white);
+        text-align: center;
+        text-wrap: balance;
+      }
+      @media (min-width: 1024px) {
+        .section-title {
+          margin-top: 144px;
+        }
+      }
+
+      /* ---- wayfinding: a small label above each headline names the section's
+         job (promise / reason / limits / proof), so a skimmer builds a map of
+         the page from the labels alone. The label owns the big gap above, the
+         headline sits tight beneath it (proximity = they belong together). ---- */
+      .kicker {
+        margin: 112px 0 14px;
+        text-align: center;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--teal);
+      }
+      .kicker + .section-title {
+        margin-top: 0;
+      }
+      @media (min-width: 1024px) {
+        .kicker {
+          margin-top: 144px;
+        }
+      }
+      .divider + .kicker {
+        margin-top: clamp(56px, 8vw, 80px);
+      }
+
+      /* ---- reading text: ~60 characters per line (the 45–75 comfort band),
+         generous line height, one idea per short paragraph, and the one
+         sentence that carries the argument set in a brighter weight so a
+         skimmer still gets it. ---- */
+      .prose {
+        max-width: 60ch;
+        margin-inline: auto;
+      }
+      .prose p,
+      .lede {
+        margin: 0 0 1.4em;
+        font-size: 0.975rem;
+        line-height: 1.7;
+        color: rgba(var(--fg-rgb), calc(0.78 + var(--text-boost, 0)));
+        text-wrap: pretty;
+      }
+      .prose p:last-child {
+        margin-bottom: 0;
+      }
+      .prose .lead {
+        font-size: 1.075rem;
+        line-height: 1.6;
+        color: rgba(var(--fg-rgb), calc(0.92 + var(--text-boost, 0)));
+      }
+      .prose strong {
+        font-weight: 600;
+        color: var(--white);
+      }
+      .lede {
+        font-size: 1.05rem;
+        color: rgba(var(--fg-rgb), calc(0.88 + var(--text-boost, 0)));
+        max-width: 34em;
+        margin-inline: auto;
+        text-align: center;
+      }
+
+      /* ---- cards: the "trust" tile language, a corner of brand light on a
+         faint glass fill. The spotlight is the only hover-driven light and
+         follows the pointer, so it says "this is the one you're on". ---- */
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      @media (min-width: 600px) {
+        .grid.two {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .grid.three {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .card {
+        position: relative;
+        overflow: hidden;
+        padding: 28px 28px 30px;
+        border: 1px solid rgba(var(--fg-rgb), 0.1);
+        border-radius: 22px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+        background:
+          radial-gradient(
+            130% 140% at 15% -20%,
+            rgba(96, 165, 250, 0.26),
+            transparent 55%
+          ),
+          rgba(var(--fg-rgb), 0.03);
+      }
+      .card.teal {
+        background:
+          radial-gradient(
+            130% 140% at 85% -20%,
+            rgba(45, 212, 191, 0.22),
+            transparent 55%
+          ),
+          rgba(var(--fg-rgb), 0.03);
+      }
+      .card.deep {
+        background:
+          radial-gradient(
+            130% 140% at 15% 120%,
+            rgba(29, 78, 216, 0.28),
+            transparent 55%
+          ),
+          rgba(var(--fg-rgb), 0.03);
+      }
+      .card.mix {
+        background:
+          radial-gradient(
+            130% 140% at 85% 120%,
+            rgba(45, 212, 191, 0.2),
+            rgba(96, 165, 250, 0.12) 45%,
+            transparent 65%
+          ),
+          rgba(var(--fg-rgb), 0.03);
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          240px circle at var(--px, 50%) var(--py, 0%),
+          rgba(var(--fg-rgb), 0.07),
+          transparent 70%
+        );
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.45s var(--ease-calm);
+      }
+      .card > * {
+        position: relative;
+        z-index: 1;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1.0625rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--white);
+      }
+      .card p {
+        margin: 0 0 12px;
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: rgba(var(--fg-rgb), calc(0.72 + var(--text-boost, 0)));
+      }
+      .card p:last-child {
+        margin-bottom: 0;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        margin-bottom: 14px;
+        border-radius: 50%;
+        background: rgba(var(--fg-rgb), 0.08);
+        border: 1px solid rgba(var(--fg-rgb), 0.16);
+        color: var(--teal);
+      }
+      .badge svg {
+        width: 19px;
+        height: 19px;
+        overflow: visible;
+      }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        :root:not([data-motion="reduced"]) .card {
+          transition:
+            translate 0.5s var(--ease-soft),
+            box-shadow 0.5s var(--ease-calm),
+            border-color 0.4s var(--ease-calm);
+        }
+        :root:not([data-motion="reduced"]) .card:hover {
+          translate: 0 -4px;
+          border-color: rgba(var(--fg-rgb), 0.2);
+          box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+        }
+        :root:not([data-motion="reduced"]) .card:hover::after {
+          opacity: 1;
+        }
+      }
+      :root[data-contrast="high"] .card,
+      :root[data-contrast="high"] .badge,
+      :root[data-contrast="high"] .eyebrow {
+        border-color: rgba(var(--fg-rgb), 0.45);
+      }
+
+      /* ---- check mark / strike-through: drawn in as the card arrives, so the
+         eye is told the thing was ticked (or struck) at that moment ---- */
+      .tick path {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 0.7s var(--ease-calm);
+        transition-delay: calc(var(--sd, 0) * 90ms + 350ms);
+      }
+      .js .scroll-reveal:not(.in-view) .tick path {
+        stroke-dashoffset: 1;
+      }
+
+      /* ---- buttons ---- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 22px;
+        border: 1px solid rgba(var(--fg-rgb), var(--control-border-alpha));
+        border-radius: 999px;
+        background: rgba(var(--fg-rgb), 0.04);
+        color: var(--white);
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          background 0.3s var(--ease-calm),
+          border-color 0.3s var(--ease-calm),
+          scale 0.3s var(--ease-soft);
+      }
+      .btn:hover,
+      .btn:focus-visible {
+        background: rgba(var(--fg-rgb), 0.09);
+        border-color: rgba(var(--fg-rgb), 0.3);
+      }
+      .btn:active {
+        scale: 0.97;
+      }
+      .btn svg {
+        flex-shrink: 0;
+        color: var(--teal);
+        transition: translate 0.4s var(--ease-soft);
+      }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        :root:not([data-motion="reduced"]) .btn:hover svg {
+          translate: 2px -2px;
+        }
+      }
+      .cta {
+        text-align: center;
+      }
+      .cta p {
+        max-width: 30em;
+        margin: 0 auto 22px;
+        color: rgba(var(--fg-rgb), calc(0.78 + var(--text-boost, 0)));
+        font-size: 1rem;
+        text-wrap: balance;
+      }
+      .link-pill {
+        display: inline-block;
+        padding: 3px 12px;
+        border: 1px solid rgba(45, 212, 191, 0.35);
+        border-radius: 999px;
+        color: var(--teal);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          background 0.3s var(--ease-calm),
+          border-color 0.3s var(--ease-calm);
+      }
+      .link-pill:hover,
+      .link-pill:focus-visible {
+        background: rgba(45, 212, 191, 0.12);
+        border-color: var(--teal);
+      }
+
+      footer {
+        position: relative;
+        z-index: 2;
+        flex: 0 0 auto;
+        margin-top: 88px;
+        padding: 0 18px calc(24px + env(safe-area-inset-bottom));
+        text-align: center;
+        font-size: 0.75rem;
+        letter-spacing: 0.02em;
+        color: rgba(var(--fg-rgb), calc(0.4 + var(--text-boost, 0)));
+      }
+      footer p {
+        margin: 0 0 8px;
+      }
+      footer a {
+        color: var(--gray);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(96, 165, 250, 0.5);
+        transition:
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+      footer a:hover,
+      footer a:focus-visible {
+        color: var(--purple-light);
+        border-color: var(--purple-light);
+      }
+
+      /* ---- page-load stagger, then below-the-fold reveal ---- */
+      .reveal {
+        opacity: 0;
+        animation: revealIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: calc(150ms + var(--d) * 110ms);
+      }
+      @keyframes revealIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .js .scroll-reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(var(--sd, 0) * 90ms);
+      }
+      .js .scroll-reveal.in-view {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Reduced motion, same balance as the home page: nothing travels,
+         scales or springs, but arrivals are not abrupt either. Content eases
+         in on a short opacity-only fade, and every beat is still held. */
+      @keyframes rm-fade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        #progress {
+          transition: none;
+        }
+
+      :root:root .reveal {
+        animation-name: rm-fade !important;
+        animation-duration: 0.45s !important;
+        animation-timing-function: ease !important;
+        animation-fill-mode: both !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: calc(150ms + var(--d, 0) * 70ms) !important;
+      }
+      :root:root.js .scroll-reveal {
+        transform: none !important;
+        transition: opacity 0.45s ease calc(var(--sd, 0) * 60ms) !important;
+      }
+      :root:root .tick path,
+      :root:root .strike::after {
+        transition: none !important;
+        stroke-dashoffset: 0 !important;
+        transform: none !important;
+      }
+      :root:root .card,
+      :root:root .btn,
+      :root:root .back,
+      :root:root .back svg,
+      :root:root .btn svg {
+        transition: none !important;
+      }
+      :root:root .card::after {
+        display: none;
+      }
+      }
+
+      :root[data-motion="reduced"]:root .reveal {
+        animation-name: rm-fade !important;
+        animation-duration: 0.45s !important;
+        animation-timing-function: ease !important;
+        animation-fill-mode: both !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: calc(150ms + var(--d, 0) * 70ms) !important;
+      }
+      :root[data-motion="reduced"]:root.js .scroll-reveal {
+        transform: none !important;
+        transition: opacity 0.45s ease calc(var(--sd, 0) * 60ms) !important;
+      }
+      :root[data-motion="reduced"]:root .tick path,
+      :root[data-motion="reduced"]:root .strike::after {
+        transition: none !important;
+        stroke-dashoffset: 0 !important;
+        transform: none !important;
+      }
+      :root[data-motion="reduced"]:root .card,
+      :root[data-motion="reduced"]:root .btn,
+      :root[data-motion="reduced"]:root .back,
+      :root[data-motion="reduced"]:root .back svg,
+      :root[data-motion="reduced"]:root .btn svg {
+        transition: none !important;
+      }
+      :root[data-motion="reduced"]:root .card::after {
+        display: none;
+      }
+      :root[data-motion="reduced"] #progress {
+        transition: none;
+      }
+
+      /* ---- phones: one column means every card is full width, so the
+         desktop tile proportions leave a lot of box around a little text.
+         Tighten the rhythm. ---- */
+      @media (max-width: 599px) {
+        .section-title {
+          margin: 80px 0 28px;
+        }
+        .kicker {
+          margin-top: 88px;
+        }
+        .kicker + .section-title {
+          margin-top: 0;
+        }
+        .grid {
+          gap: 14px;
+        }
+        .card {
+          padding: 22px 20px 24px;
+          border-radius: 18px;
+        }
+        .card h3 {
+          margin-bottom: 6px;
+          font-size: 1rem;
+        }
+        .lede {
+          font-size: 0.975rem;
+          text-align: left;
+        }
+      }
+      /* ---- medical sources: tables that turn into lists on a phone ---- */
+      .langs {
+        margin: 24px 0 0;
+        font-size: 0.875rem;
+      }
+      .cta .checked {
+        margin: 22px auto 0;
+        font-size: 0.8125rem;
+        color: var(--gray);
+      }
+      .sources td a {
+        white-space: nowrap;
+      }
+      .sources table {
+        width: 100%;
+        margin: 28px 0 0;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      .sources caption {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .sources th,
+      .sources td {
+        padding: 12px 14px 12px 0;
+        border-top: 1px solid rgba(var(--fg-rgb), 0.14);
+        text-align: left;
+        vertical-align: top;
+        color: rgba(var(--fg-rgb), calc(0.78 + var(--text-boost, 0)));
+      }
+      .sources thead th {
+        border-top: 0;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--gray);
+      }
+      .sources tbody th {
+        font-weight: 600;
+        color: var(--white);
+      }
+      .sources td:nth-child(2) {
+        white-space: nowrap;
+        color: var(--white);
+      }
+      .sources .ours {
+        color: var(--white);
+        font-weight: 600;
+      }
+      @media (max-width: 599px) {
+        .sources thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        .sources tr {
+          display: block;
+          padding: 14px 0;
+          border-top: 1px solid rgba(var(--fg-rgb), 0.14);
+        }
+        .sources tbody th,
+        .sources td {
+          display: block;
+          padding: 0 0 4px;
+          border: 0;
+        }
+        .sources td::before {
+          content: attr(data-label) ": ";
+          color: var(--gray);
+        }
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          // Lets the CSS hide scroll-reveal content only when JS can reveal it.
+          root.classList.add("js");
+          // Light mode is temporarily hidden as an option (not yet
+          // optimized) — dark stays forced regardless of any stored
+          // "ac-theme" preference from before this was disabled.
+          var size = localStorage.getItem("ac-text-size");
+          if (size === "lg" || size === "xl") root.dataset.textSize = size;
+          var contrast = localStorage.getItem("ac-contrast");
+          if (
+            contrast === "high" ||
+            (contrast !== "off" &&
+              window.matchMedia("(prefers-contrast: more)").matches)
+          )
+            root.dataset.contrast = "high";
+          if (localStorage.getItem("ac-motion") === "reduced")
+            root.dataset.motion = "reduced";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="a11y-widget" id="a11yWidget">
+      <button
+        type="button"
+        id="a11yToggle"
+        class="a11y-toggle"
+        aria-expanded="false"
+        aria-controls="a11yPanel"
+        aria-label="Accessibility settings"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <circle cx="9" cy="6" r="2" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <circle cx="15" cy="12" r="2" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+          <circle cx="9" cy="18" r="2" />
+        </svg>
+        <span class="a11y-toggle-label">Accessibility</span>
+      </button>
+
+      <div
+        id="a11yPanel"
+        class="a11y-panel"
+        role="group"
+        aria-label="Accessibility settings"
+      >
+        <p class="a11y-panel-heading">Accessibility settings</p>
+
+        <div class="a11y-row">
+          <span class="a11y-row-label">Text size</span>
+          <div class="a11y-stepper" role="group" aria-label="Text size">
+            <button
+              type="button"
+              id="a11yTextDecrease"
+              aria-label="Decrease text size"
+            >
+              A−
+            </button>
+            <button
+              type="button"
+              id="a11yTextReset"
+              aria-label="Reset text size"
+              aria-pressed="true"
+            >
+              A
+            </button>
+            <button
+              type="button"
+              id="a11yTextIncrease"
+              aria-label="Increase text size"
+            >
+              A+
+            </button>
+          </div>
+        </div>
+
+        <label class="a11y-toggle-row">
+          <span class="a11y-row-label">High contrast</span>
+          <input type="checkbox" role="switch" id="a11yContrastToggle" />
+        </label>
+
+        <label class="a11y-toggle-row">
+          <span class="a11y-row-label">Reduce motion</span>
+          <input type="checkbox" role="switch" id="a11yMotionToggle" />
+        </label>
+        <div
+          id="a11yMotionNote"
+          class="a11y-note"
+          role="note"
+          hidden
+        >
+          <p class="a11y-note-title">Motion is already reduced</p>
+          <p>
+            Your device is set to reduce motion (less sliding, fading and
+            moving), so this page already is. We follow that setting, so the
+            switch above stays on.
+          </p>
+          <p>
+            <strong>To change it:</strong> on iPhone, open Settings &rsaquo;
+            Accessibility &rsaquo; Motion. On Android, open Settings &rsaquo;
+            Accessibility and look for &ldquo;Remove animations&rdquo;.
+          </p>
+        </div>
+
+        <button type="button" id="a11yReset" class="a11y-reset">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          Reset to defaults
+        </button>
+      </div>
+    </div>
+    <div class="glow" aria-hidden="true"></div>
+    <div id="progress" aria-hidden="true"></div>
+    <main id="main-content" class="wrap sources">
+      <a class="back reveal" style="--d: 0" href="../">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        AfterCare
+      </a>
+
+      <header class="hero">
+          <div class="logo-badge reveal" style="--d: 1">
+            <img src="../visual-assets/aftercare-logo.svg" alt="" width="48" height="48" decoding="async" />
+            <div class="logo-badge-text">
+              <span class="logo-badge-name">AfterCare</span>
+              <span class="app-subtitle">Anonymous STI notification app</span>
+            </div>
+          </div>
+        <div class="eyebrow reveal" style="--d: 2">Medical sources</div>
+        <h1 class="reveal" style="--d: 3">Where our medical information comes from.</h1>
+        <p class="dek reveal" style="--d: 4">
+          AfterCare is not a medical service. These are the guidelines behind what the app says, so that anyone, especially a clinician, can check it.
+        </p>
+        <p class="langs reveal" style="--d: 5"><a href="de/" lang="de" hreflang="de">Auf Deutsch lesen</a></p>
+      </header>
+
+      <div class="divider scroll-reveal" aria-hidden="true"></div>
+
+      <div class="kicker scroll-reveal">Notifying partners</div>
+      <h2 class="section-title scroll-reveal">How far back we go.</h2>
+      <p class="lede scroll-reveal">
+        When someone tests positive, the app tells the people they connected with in this period. It can't reach further back than 180 days, because older connections have expired. DSTIG is the German STI Society, IUSTI the international one with its European guidelines.
+      </p>
+      <table class="scroll-reveal">
+        <caption>How far back partners are notified</caption>
+        <thead><tr><th scope="col">Infection</th><th scope="col">Period</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Chlamydia</th><td data-label="Period">180 days</td><td data-label="Source"><a href="https://dstig.de/wp-content/uploads/2026/09/DSTIG-Leitfaden_Aufl05_2026_09_NEU.pdf" rel="noopener noreferrer">DSTIG 2026</a>, <a href="https://files.magicapp.org/guideline/7f8e15c7-071b-45a8-9b33-6fd65f31da17/published_guideline_8829-1_1.pdf" rel="noopener noreferrer">IUSTI 2024</a></td></tr>
+          <tr><th scope="row">Gonorrhoea</th><td data-label="Period">90 days</td><td data-label="Source"><a href="https://dstig.de/wp-content/uploads/2026/09/DSTIG-Leitfaden_Aufl05_2026_09_NEU.pdf" rel="noopener noreferrer">DSTIG 2026</a>, <a href="https://files.magicapp.org/guideline/7f8e15c7-071b-45a8-9b33-6fd65f31da17/published_guideline_8829-1_1.pdf" rel="noopener noreferrer">IUSTI 2024</a></td></tr>
+          <tr><th scope="row">Syphilis</th><td data-label="Period">180 days</td><td data-label="Source"><a href="https://dstig.de/wp-content/uploads/2026/09/DSTIG-Leitfaden_Aufl05_2026_09_NEU.pdf" rel="noopener noreferrer">DSTIG 2026</a> and <a href="https://files.magicapp.org/guideline/7f8e15c7-071b-45a8-9b33-6fd65f31da17/published_guideline_8829-1_1.pdf" rel="noopener noreferrer">IUSTI 2024</a> go back up to 2 years, further than the app can reach</td></tr>
+          <tr><th scope="row">HIV</th><td data-label="Period">90 days</td><td data-label="Source"><a href="https://files.magicapp.org/guideline/7f8e15c7-071b-45a8-9b33-6fd65f31da17/published_guideline_8829-1_1.pdf" rel="noopener noreferrer">IUSTI 2024</a></td></tr>
+          <tr><th scope="row">Mycoplasma genitalium</th><td data-label="Period">30 days</td><td data-label="Source"><span class="ours">Our own assumption.</span> The guidelines say “current partners” and give no number</td></tr>
+          <tr><th scope="row">Trichomoniasis</th><td data-label="Period">60 days</td><td data-label="Source"><a href="https://files.magicapp.org/guideline/7f8e15c7-071b-45a8-9b33-6fd65f31da17/published_guideline_8829-1_1.pdf" rel="noopener noreferrer">IUSTI 2024</a></td></tr>
+          <tr><th scope="row">Mpox</th><td data-label="Period">21 days</td><td data-label="Source"><a href="https://files.magicapp.org/guideline/7f8e15c7-071b-45a8-9b33-6fd65f31da17/published_guideline_8829-1_1.pdf" rel="noopener noreferrer">IUSTI 2024</a></td></tr>
+          <tr><th scope="row">Shigella</th><td data-label="Period">7 days</td><td data-label="Source"><a href="https://files.magicapp.org/guideline/7f8e15c7-071b-45a8-9b33-6fd65f31da17/published_guideline_8829-1_1.pdf" rel="noopener noreferrer">IUSTI 2024</a></td></tr>
+          <tr><th scope="row">Scabies</th><td data-label="Period">60 days</td><td data-label="Source"><a href="https://files.magicapp.org/guideline/7f8e15c7-071b-45a8-9b33-6fd65f31da17/published_guideline_8829-1_1.pdf" rel="noopener noreferrer">IUSTI 2024</a></td></tr>
+          <tr><th scope="row">Pubic lice</th><td data-label="Period">90 days</td><td data-label="Source"><a href="https://files.magicapp.org/guideline/7f8e15c7-071b-45a8-9b33-6fd65f31da17/published_guideline_8829-1_1.pdf" rel="noopener noreferrer">IUSTI 2024</a></td></tr>
+          <tr><th scope="row">Hepatitis A, B and C</th><td data-label="Period">180 days</td><td data-label="Source">The guidelines give no fixed period, so the app uses its longest one</td></tr>
+        </tbody>
+      </table>
+
+      <div class="kicker scroll-reveal">Testing</div>
+      <h2 class="section-title scroll-reveal">When a test is reliable.</h2>
+      <p class="lede scroll-reveal">
+        A test too soon after a contact can miss an infection. These days decide when a negative test clears an alert, and when the app reminds someone to test again.
+      </p>
+      <table class="scroll-reveal">
+        <caption>When a test is reliable</caption>
+        <thead><tr><th scope="col">Infection</th><th scope="col">After the contact</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Chlamydia</th><td data-label="After the contact">14 days</td><td data-label="Source">European guideline <a href="https://cris.maastrichtuniversity.nl/ws/portalfiles/portal/249387613/Duker-2025-management-of-Chlamydia-trachomatis-infections.pdf" rel="noopener noreferrer">IUSTI 2025</a>, British guideline <a href="https://www.bashh.org/_userfiles/pages/files/bashh_chlamydia_guideline_july_2026.pdf" rel="noopener noreferrer">BASHH 2026</a></td></tr>
+          <tr><th scope="row">Gonorrhoea</th><td data-label="After the contact">14 days</td><td data-label="Source">British guideline <a href="https://www.bashh.org/_userfiles/pages/files/gc_guideline_2025_final.pdf" rel="noopener noreferrer">BASHH 2025</a>. The European one gives no number</td></tr>
+          <tr><th scope="row">HIV</th><td data-label="After the contact">45 days</td><td data-label="Source">British guideline <a href="https://www.bashh.org/_userfiles/pages/files/hivtesting2020wiley.pdf" rel="noopener noreferrer">BHIVA/BASHH/BIA 2020</a>, for a lab test. Rapid and self-tests take longer</td></tr>
+          <tr><th scope="row">Syphilis</th><td data-label="After the contact">84 days</td><td data-label="Source">British guideline <a href="https://www.bashh.org/_userfiles/pages/files/syphilis_2024.pdf" rel="noopener noreferrer">BASHH 2024</a></td></tr>
+        </tbody>
+      </table>
+
+      <div class="kicker scroll-reveal">Prevention</div>
+      <h2 class="section-title scroll-reveal">When it is urgent.</h2>
+      <p class="lede scroll-reveal">
+        For these two, quick treatment can still prevent an infection. The alert then says to go to a clinic today.
+      </p>
+      <table class="scroll-reveal">
+        <caption>When prevention can still help</caption>
+        <thead><tr><th scope="col">Treatment</th><th scope="col">Within</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PEP after a contact with HIV</th><td data-label="Within">72 hours</td><td data-label="Source">German and Austrian guideline <a href="https://register.awmf.org/assets/guidelines/055-004k_S2k_Medikamentoese-Postexpositionsprophylaxe-PEP-nach-HIV-Exposition_2022-04.pdf" rel="noopener noreferrer">AWMF 055-004, 2022</a></td></tr>
+          <tr><th scope="row">Vaccination after a contact with mpox</th><td data-label="Within">14 days</td><td data-label="Source">Robert Koch Institute, <a href="https://www.rki.de/SharedDocs/FAQs/DE/Impfen/Mpox/FAQ-Liste_gesamt.html" rel="noopener noreferrer">RKI</a></td></tr>
+        </tbody>
+      </table>
+
+      <div class="kicker scroll-reveal">Our own part</div>
+      <h2 class="section-title scroll-reveal">What no guideline says.</h2>
+      <div class="grid two">
+        <div class="card teal scroll-reveal" style="--sd: 0">
+          <h3>After a negative test</h3>
+          <p>
+            Someone tests positive now but had a negative test before. The app then also notifies contacts from shortly before that test, for as long as a test can miss the infection. If we have no number for an infection, the negative test rules nobody out.
+          </p>
+        </div>
+        <div class="card deep scroll-reveal" style="--sd: 1">
+          <h3>The contact date</h3>
+          <p>
+            The app takes it from the scan. People may scan a card some days after they met, so the real contact can be earlier. The app never shows this date to the person who gets an alert.
+          </p>
+        </div>
+      </div>
+
+      <div class="kicker scroll-reveal">For clinicians</div>
+      <div class="cta scroll-reveal">
+        <p>Does something look wrong, or is there a newer guideline? Please tell us.</p>
+        <a class="btn" href="mailto:contact@after-care.eu">contact@after-care.eu</a>
+        <p class="checked">Last checked: December 2026</p>
+      </div>
+    </main>
+
+    <footer class="reveal" style="--d: 8">
+      <p><a href="../">← Back to AfterCare</a> · <a href="../privacy/">Privacy</a> · <a href="../partners/">For clinicians &amp; researchers</a></p>
+      <p>AfterCare · privacy-first, always</p>
+    </footer>
+    <script src="../assets/a11y-panel.js" defer></script>
+    <script>
+      (function () {
+        var els = document.querySelectorAll(".scroll-reveal");
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("in-view");
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.15 },
+          );
+          els.forEach(function (el) {
+            io.observe(el);
+          });
+        } else {
+          els.forEach(function (el) {
+            el.classList.add("in-view");
+          });
+        }
+
+        var bar = document.getElementById("progress");
+        if (bar) {
+          var update = function () {
+            var h = document.documentElement;
+            var max = h.scrollHeight - h.clientHeight;
+            bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+          };
+          window.addEventListener("scroll", update, { passive: true });
+          window.addEventListener("resize", update);
+          update();
+        }
+
+        // Spotlight follows the pointer across a card. Fine pointers only.
+        try {
+          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            document.querySelectorAll(".card").forEach(function (card) {
+              card.addEventListener(
+                "pointermove",
+                function (e) {
+                  var r = card.getBoundingClientRect();
+                  card.style.setProperty("--px", e.clientX - r.left + "px");
+                  card.style.setProperty("--py", e.clientY - r.top + "px");
+                },
+                { passive: true },
+              );
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>
